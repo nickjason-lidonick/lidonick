@@ -14,6 +14,7 @@ Contact: book a call at https://www.lidonick.com/#book.
 
 ## Guides
 
+- [Guides for Car Dealership Staff | Lidonick](https://www.lidonick.com/guides): Guides for car dealership staff, grouped by role and by topic.
 - [Grok Bot for Car Dealerships | Lidonick](https://www.lidonick.com/grok-bot-for-car-dealerships): A role-by-role look at Grok Bot in a car dealership, from the GM to sales, service, F&I, and the BDC.
 - [Grok Bot Prompts for Sales, Service, and F&I | Lidonick](https://www.lidonick.com/grok-bot-prompts-for-car-dealerships): Ready-to-use prompts for sales, service, F&I, GMs, and BDC teams.
 - [AI for BDC Follow-Up at Car Dealerships | Lidonick](https://www.lidonick.com/ai-for-bdc-follow-up): Your BDC already knows what a good follow-up looks like. The problem is volume.

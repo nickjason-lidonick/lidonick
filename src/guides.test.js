@@ -158,6 +158,7 @@ test("sitemap, robots, and llms.txt list the public pages", () => {
     "public/ai-receptionist-for-car-dealerships/index.html",
     "public/ai-agent-for-car-dealerships/index.html",
     "public/ai-for-car-sales/index.html",
+    "public/guides/index.html",
   ];
   const alt = "Lidonick - Your store's AI, set up the right way";
   pages.forEach((file) => {
@@ -237,7 +238,7 @@ test.each(PAGES)("$path is crawlable HTML with schema", (page) => {
   expect(html).toContain('src="/book-form.js"');
   expect(html).toContain('name="phone"');
   expect(html).toContain('name="email"');
-  expect(html).not.toContain('name="notes"');
+  expect(html).toContain('name="notes"');
   expect(text).not.toMatch(/lorem ipsum/i);
   expect(html).toContain('href="/#book"');
   expect(html).toContain('href="/"');
@@ -286,7 +287,7 @@ test.each(NAV_PAGES)("$path is crawlable HTML with schema", (page) => {
   expect(html).toContain('src="/book-form.js"');
   expect(html).toContain('name="phone"');
   expect(html).toContain('name="email"');
-  expect(html).not.toContain('name="notes"');
+  expect(html).toContain('name="notes"');
   expect(text).not.toMatch(/lorem ipsum/i);
   expect(html).not.toMatch(/Nick Jason/);
   expect(html).toContain('href="/#book"');
@@ -332,7 +333,7 @@ test("the four new guide pages are listed and keep the booking form markup", () 
     expect(html).toContain('name="name"');
     expect(html).toContain('name="phone"');
     expect(html).toContain('name="email"');
-    expect(html).not.toContain('name="notes"');
+    expect(html).toContain('name="notes"');
     expect(html).not.toMatch(/Nick Jason/);
     expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-11-17</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
@@ -360,7 +361,7 @@ test("the four new guide pages are listed and keep the booking form markup", () 
     expect(html).toContain('name="name"');
     expect(html).toContain('name="phone"');
     expect(html).toContain('name="email"');
-    expect(html).not.toContain('name="notes"');
+    expect(html).toContain('name="notes"');
     expect(html).not.toMatch(/Nick Jason/);
     expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-11-17</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
@@ -405,7 +406,7 @@ test("the twelve new guide pages keep the approved copy, nav, and booking form",
     expect(html).toContain('name="name"');
     expect(html).toContain('name="phone"');
     expect(html).toContain('name="email"');
-    expect(html).not.toContain('name="notes"');
+    expect(html).toContain('name="notes"');
     expect(html).not.toContain("formspree.io");
     expect(html).not.toMatch(/\bNick\b|Nicholas|Nick Jason/);
     expect(text).toContain(opening);
@@ -428,9 +429,66 @@ test("the twelve new guide pages keep the approved copy, nav, and booking form",
   expect(how).toContain("Guides by role and topic");
   expect(how).toContain("Want more background first?");
   const staff = read("public/ai-for-dealership-staff/index.html");
-  expect(staff).toContain("<h2>AI for dealership receptionists</h2>");
-  expect(staff).toContain("<h2>AI for dealership controllers</h2>");
+  expect(staff).toContain('<h2 id="ai-for-dealership-receptionists">AI for dealership receptionists</h2>');
+  expect(staff).toContain('<h2 id="ai-for-dealership-controllers">AI for dealership controllers</h2>');
   expect(staff).toContain('href="/ai-for-car-salespeople"');
   expect(staff).toContain("For an overview, read");
-  expect(staff).toContain("<h2>AI for F&amp;I managers</h2>");
+  expect(staff).toContain('<h2 id="ai-for-f-and-i-managers">AI for F&amp;I managers</h2>');
+});
+
+test("guide pages scroll in place, list every guide, and keep booking markup", () => {
+  const book = read("public/book-form.js");
+  const css = read("public/guide.css");
+  const guides = read("public/guides/index.html");
+  const sales = read("public/ai-for-car-salespeople/index.html");
+  const grok = read("public/grok-bot-for-car-dealerships/index.html");
+
+  expect(book).toContain("https://formspree.io/f/mpqbobry");
+  expect(book).toContain("_gotcha");
+  expect(book).toContain("details.guides-menu");
+  expect(book).toContain("Escape");
+  expect(book).toContain("pointerdown");
+  expect(book).toContain("body.notes");
+  expect(css).toContain("scroll-margin-top: calc(var(--header) + 1rem)");
+  expect(css).toContain(".guides-menu[open] summary::after");
+  expect(css).toContain("min-height: 2.75rem");
+  expect(css).toContain("font-size: 1rem");
+  expect(read("src/App.css")).toContain(".guides-menu[open] summary::after");
+
+  expect(sales).toContain('<a class="button" href="#book">Book a call</a>');
+  expect(sales).not.toContain('<a class="button" href="/#book">');
+  expect(sales).toContain('<a href="/#book">Book a call</a>');
+  expect(sales).toContain('aria-label="On this page"');
+  expect(sales).toContain('href="#what-an-ai-agent-can-do-for-a-salesperson"');
+  expect(sales).toContain("<summary>Can I set this up myself as a salesperson?</summary>");
+  expect(sales).toContain("Tell us what part of your follow-up you'd most like off your plate.");
+  expect(sales).toContain("Enter your name and either a phone number or email.");
+  expect(grok).toContain("<h3>General manager or dealer principal</h3>");
+  expect(grok).toContain("<summary>What is Grok Bot?</summary>");
+  expect(grok).toContain('class="next"');
+  expect(read("public/ai-for-bdc-follow-up/index.html")).toContain("See what your BDC could set up.");
+  expect(read("public/ai-for-f-and-i-managers/index.html")).not.toContain('class="on-this-page"');
+
+  expect(guides).toContain('rel="canonical" href="https://www.lidonick.com/guides"');
+  expect(guides).toContain("<h1>Guides for car dealership staff</h1>");
+  expect(guides).toContain('<h2 id="by-role">By role</h2>');
+  expect(guides).toContain('<h2 id="by-topic">By topic</h2>');
+  expect(guides).toContain('aria-current="page"');
+  expect(read("public/sitemap.xml")).toContain("<loc>https://www.lidonick.com/guides</loc>");
+  expect(read("public/llms.txt")).toContain("https://www.lidonick.com/guides");
+  expect(guides).not.toMatch(/\bNick\b|Nicholas/);
+
+  const catalogs = guides.match(/<ul class="guide-catalog">[\s\S]*?<\/ul>/g);
+  expect(catalogs).toHaveLength(2);
+  expect(catalogs.join("").match(/<a href="\//g)).toHaveLength(18);
+  [
+    ["public/ai-for-car-salespeople/index.html", "/ai-for-car-salespeople"],
+    ["public/ai-for-f-and-i-managers/index.html", "/ai-for-f-and-i-managers"],
+    ["public/grok-bot-for-car-dealerships/index.html", "/grok-bot-for-car-dealerships"],
+    ["public/cut-dealership-software-costs/index.html", "/cut-dealership-software-costs"],
+  ].forEach(([file, href]) => {
+    const description = read(file).match(/<meta\s+name="description"[\s\S]*?content="([^"]*)"/)[1];
+    expect(guides).toContain(`<a href="${href}">`);
+    expect(guides).toContain(description);
+  });
 });

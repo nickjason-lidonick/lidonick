@@ -113,6 +113,9 @@
 }
 
 .guides-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   cursor: pointer;
   font-weight: 500;
   list-style: none;
@@ -122,6 +125,24 @@
 .guides-menu summary::marker {
   display: none;
   content: "";
+}
+
+.guides-menu summary::after {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.12rem) rotate(45deg);
+  flex: 0 0 auto;
+}
+
+.guides-menu[open] summary::after {
+  transform: translateY(0.12rem) rotate(225deg);
+}
+
+.guides-mobile {
+  display: none;
 }
 
 .guides-panel {
@@ -162,6 +183,13 @@
   background: rgba(15, 42, 92, 0.06);
 }
 
+.guides-panel .guides-all {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+
 .nav-cta {
   margin-left: 0.35rem;
 }
@@ -174,9 +202,18 @@
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+@media (min-width: 1041px) {
+  .nav-cta {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.15rem;
+    font-size: 1rem;
+  }
 }
 
 .hero-wrap {
@@ -614,6 +651,13 @@ p {
   color: var(--ink);
 }
 
+.tone-demo .call-form .call-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
 .call-form label {
   display: grid;
   gap: 0.35rem;
@@ -810,6 +854,14 @@ section[id] {
 
   .nav a {
     padding: 0.7rem 0;
+  }
+
+  .guides-mobile {
+    display: block;
+  }
+
+  .guides-menu {
+    display: none;
   }
 
   .guides-menu summary {

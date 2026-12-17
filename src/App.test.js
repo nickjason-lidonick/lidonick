@@ -46,7 +46,11 @@ test("presents one-time setup for a store's own AI, not a product for sale", () 
     "Sales managers",
     "General managers",
     "Service directors",
-    "F&I and BDC",
+    "Service advisors",
+    "F&I managers",
+    "BDC",
+    "Receptionists",
+    "Controllers",
     "One-time fee.",
     "You own it.",
     "Nothing to rip out.",
@@ -100,6 +104,28 @@ test("presents one-time setup for a store's own AI, not a product for sale", () 
   expect(document.getElementById("book")).toBeInTheDocument();
   expect(document.body.textContent).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
   expect(document.body.textContent).not.toMatch(/\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b/);
+
+  [
+    ["Salespeople", "/ai-for-car-salespeople"],
+    ["Sales managers", "/ai-for-sales-managers"],
+    ["General managers", "/ai-for-general-managers"],
+    ["Service directors", "/ai-for-service-directors"],
+    ["Service advisors", "/ai-for-service-advisors"],
+    ["F&I managers", "/ai-for-f-and-i-managers"],
+    ["BDC", "/ai-for-bdc-follow-up"],
+    ["Receptionists", "/ai-for-dealership-receptionists"],
+    ["Controllers", "/ai-for-dealership-controllers"],
+  ].forEach(([label, href]) => {
+    expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
+  });
+  expect(screen.getByRole("link", { name: "All guides" })).toHaveAttribute("href", "/guides");
+  expect(screen.getByRole("link", { name: "Guides" })).toHaveAttribute("href", "/guides");
+  expect(document.body).not.toHaveTextContent("F&I and BDC");
+  expect(screen.getByText("Enter your name and either a phone number or email.")).toBeInTheDocument();
+  expect(screen.getByLabelText(/^notes$/i)).toHaveAttribute(
+    "placeholder",
+    "Your role and what takes the most time each week"
+  );
 
   expect(BOOKING_URL).toBe("");
   const bookLinks = screen.getAllByRole("link", { name: /^book a call$/i });
@@ -174,6 +200,23 @@ test("booking href stays empty-safe and uses a provided url", () => {
   expect(bookingHref("")).toBe("#book");
   expect(bookingHref("   ")).toBe("#book");
   expect(bookingHref("https://example.com/book")).toBe("https://example.com/book");
+});
+
+test("closes the guides menu on escape and outside click", () => {
+  render(<App />);
+  const menu = document.querySelector("details.guides-menu");
+  menu.open = true;
+
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(menu.open).toBe(false);
+
+  menu.open = true;
+  fireEvent.pointerDown(document.body);
+  expect(menu.open).toBe(false);
+
+  menu.open = true;
+  fireEvent.pointerDown(menu.querySelector("summary"));
+  expect(menu.open).toBe(true);
 });
 
 test("opens and closes the section menu", () => {

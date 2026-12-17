@@ -99,6 +99,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -126,9 +127,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -142,40 +144,58 @@
         <h1 class="statement">Dealership AI Chatbots and the AI Behind the Scenes</h1>
         <p>A dealership AI chatbot is usually the chat window on a dealer's website. It answers shopper questions, collects contact details, and helps set appointments, often after hours. For many stores it's the first AI they try.</p>
         <p>Chatbots can be useful, but they're only one kind of AI. Much of the time your staff lose each day happens behind the scenes: follow-ups, reviews, reports, and inboxes. AI agents can help with that work too.</p>
-        <h2>What a dealership chatbot usually handles</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-a-dealership-chatbot-usually-handles">What a dealership chatbot usually handles</a></li>
+            <li><a href="#questions-to-ask-about-a-chatbot">Questions to ask about a chatbot</a></li>
+            <li><a href="#ai-for-your-staff-not-just-your-website">AI for your staff, not just your website</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-a-dealership-chatbot-usually-handles">What a dealership chatbot usually handles</h2>
         <ul>
           <li>Answering common questions about hours, inventory, and services</li>
           <li>Collecting a shopper's name, contact details, and vehicle of interest</li>
           <li>Offering appointment times</li>
           <li>Handing the conversation to a person when needed</li>
         </ul>
-        <h2>Questions to ask about a chatbot</h2>
+        <h2 id="questions-to-ask-about-a-chatbot">Questions to ask about a chatbot</h2>
         <ul>
           <li>Does a person review what it says about pricing, availability, or financing?</li>
           <li>Where do the leads it collects end up, and does anyone follow up on them?</li>
           <li>Is it a monthly subscription or a contract?</li>
           <li>What happens to conversations after hours?</li>
         </ul>
-        <h2>AI for your staff, not just your website</h2>
+        <h2 id="ai-for-your-staff-not-just-your-website">AI for your staff, not just your website</h2>
         <p>An AI agent set up for your staff works on the store's side. It can draft the follow-up to the lead a chatbot collected, build a salesperson's call list, watch reviews, and summarize reports for the GM. Your people review what it prepares and decide what goes out.</p>
         <p>Lidonick doesn't sell or install website chatbots. We help dealership staff set up their own AI agents and workflows in AI tools they already have access to, for a one-time fee. No subscriptions, no long-term contracts, and nothing to rip out of your DMS or CRM.</p>
         <p>See <a href="/ai-receptionist-for-car-dealerships">AI receptionist and voice AI for car dealerships</a> and <a href="/ai-agent-for-car-dealerships">AI agent for car dealerships</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>to see what your staff could set up behind the scenes.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>See what your staff could set up behind the scenes.</span></p>
 
-        <h2>Common questions</h2>
-        <h3>Does Lidonick offer a dealership chatbot?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Does Lidonick offer a dealership chatbot?</summary>
         <p>No. Lidonick doesn't sell software. We help your staff set up their own AI agents for their own work.</p>
-        <h3>Can an AI agent follow up on chatbot leads?</h3>
+          </details>
+          <details class="faq">
+            <summary>Can an AI agent follow up on chatbot leads?</summary>
         <p>It can draft follow-ups for a person to review and send. See <a href="/ai-for-bdc-follow-up">AI for BDC follow-up</a>.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

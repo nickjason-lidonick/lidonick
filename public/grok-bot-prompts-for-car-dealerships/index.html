@@ -148,6 +148,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -175,9 +176,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships" aria-current="page">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -204,7 +206,22 @@
           <a href="/grok-bot-for-car-dealerships">guide to Grok Bot for car dealerships</a>.
         </p>
 
-        <h2>The five parts of a good dealer prompt</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#the-five-parts-of-a-good-dealer-prompt">The five parts of a good dealer prompt</a></li>
+            <li><a href="#gm-and-dealer-principal-prompts">GM and dealer principal prompts</a></li>
+            <li><a href="#sales-manager-and-salesperson-prompts">Sales manager and salesperson prompts</a></li>
+            <li><a href="#service-director-and-advisor-prompts">Service director and advisor prompts</a></li>
+            <li><a href="#f-and-i-prompts">F&amp;I prompts</a></li>
+            <li><a href="#bdc-and-internet-sales-prompts">BDC and internet sales prompts</a></li>
+            <li><a href="#prompt-mistakes-we-see-most-at-dealerships">Prompt mistakes we see most at dealerships</a></li>
+            <li><a href="#want-prompts-written-for-your-store">Want prompts written for your store?</a></li>
+            <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="the-five-parts-of-a-good-dealer-prompt">The five parts of a good dealer prompt</h2>
         <ol>
           <li>
             <strong>Job:</strong> what to do, for whom, and how often. ("Every weekday at 7:30 AM,
@@ -229,7 +246,7 @@
         </ol>
         <p>Leave out any of the five and the agent has to guess. Guessing is where bad results come from.</p>
 
-        <h2>GM and dealer principal prompts</h2>
+        <h2 id="gm-and-dealer-principal-prompts">GM and dealer principal prompts</h2>
         <h3>Morning brief</h3>
         <blockquote class="prompt">
           Every weekday at 7:30 AM, read the daily sales report and the service summary that arrive
@@ -247,7 +264,7 @@
           number, and list price. If the export is more than a day old, tell me before answering.
         </blockquote>
 
-        <h2>Sales manager and salesperson prompts</h2>
+        <h2 id="sales-manager-and-salesperson-prompts">Sales manager and salesperson prompts</h2>
         <h3>Daily follow-up list</h3>
         <blockquote class="prompt">
           Each morning, read the open-prospects export I save to the "Sales" folder. Build my call
@@ -263,7 +280,7 @@
           characters. Show me the draft and wait. Never send it.
         </blockquote>
 
-        <h2>Service director and advisor prompts</h2>
+        <h2 id="service-director-and-advisor-prompts">Service director and advisor prompts</h2>
         <h3>Review alerts</h3>
         <blockquote class="prompt">
           Twice a day, check our Google and Yelp listings for new reviews that mention service.
@@ -279,7 +296,7 @@
           it to one screen. If the export is missing, tell me instead of guessing.
         </blockquote>
 
-        <h2>F&amp;I prompts</h2>
+        <h2 id="f-and-i-prompts">F&amp;I prompts</h2>
         <h3>Deal-jacket follow-up</h3>
         <blockquote class="prompt">
           Each morning, read the funding report I save to the "F&amp;I" folder. List every deal
@@ -293,7 +310,7 @@
           <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314">FTC Safeguards Rule (16 CFR Part 314)</a>.
         </p>
 
-        <h2>BDC and internet sales prompts</h2>
+        <h2 id="bdc-and-internet-sales-prompts">BDC and internet sales prompts</h2>
         <h3>First-response drafts</h3>
         <blockquote class="prompt">
           When a new internet lead email arrives in the BDC inbox, draft a first reply within the
@@ -307,7 +324,7 @@
           List any lead that hasn't received a reply yet, oldest first.
         </blockquote>
 
-        <h2>Prompt mistakes we see most at dealerships</h2>
+        <h2 id="prompt-mistakes-we-see-most-at-dealerships">Prompt mistakes we see most at dealerships</h2>
         <ul>
           <li>
             <strong>No limits.</strong> Leaving out "never send" or "never change" invites
@@ -331,7 +348,7 @@
           </li>
         </ul>
 
-        <h2>Want prompts written for your store?</h2>
+        <h2 id="want-prompts-written-for-your-store">Want prompts written for your store?</h2>
         <p>
           Generic prompts are a good start, but the real gains come from instructions built around
           your reports, your systems, and how your people actually work. Lidonick is a dealer
@@ -341,39 +358,52 @@
         </p>
         <p class="cta-line"><a class="button" href="#book">Book a call</a></p>
 
-        <h2>Frequently asked questions</h2>
-        <h3>Do these prompts only work in Grok Bot?</h3>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Do these prompts only work in Grok Bot?</summary>
         <p>
           No. They're written with Grok Bot's routines and approvals in mind, but the five-part
           structure works with most AI assistants and agents.
         </p>
-        <h3>How long should a dealership AI prompt be?</h3>
+          </details>
+          <details class="faq">
+            <summary>How long should a dealership AI prompt be?</summary>
         <p>
           Long enough to cover the job, sources, bar, format, and limits. That's usually a short
           paragraph. Shorter prompts usually leave the agent guessing.
         </p>
-        <h3>How do I stop an agent from messaging customers?</h3>
+          </details>
+          <details class="faq">
+            <summary>How do I stop an agent from messaging customers?</summary>
         <p>
           Put "never send" in the prompt, and also set an "Ask first" rule in Grok Bot's settings
           so any outgoing message waits for your approval.
         </p>
-        <h3>Can I schedule a prompt to run every morning?</h3>
+          </details>
+          <details class="faq">
+            <summary>Can I schedule a prompt to run every morning?</summary>
         <p>
           Yes. Grok Bot can turn a repeated task into a routine that runs on the schedule you set,
           like a 7:30 AM brief.
         </p>
-        <h3>What data should I keep out of a prompt?</h3>
+          </details>
+          <details class="faq">
+            <summary>What data should I keep out of a prompt?</summary>
         <p>
           Passwords, Social Security numbers, credit details, and anything the job doesn't need.
           Use the tool's secure sign-in instead of pasting passwords.
         </p>
-        <h3>Can Lidonick write prompts for my dealership?</h3>
+          </details>
+          <details class="faq">
+            <summary>Can Lidonick write prompts for my dealership?</summary>
         <p>
           Yes. For a one-time fee, we help your staff set up their own agents and write the
           instructions behind them, with no subscription or contract.
           <a href="#book">Book a call</a> to talk it through.
         </p>
-
+          </details>
+        </div>
         <p class="next">
           <a href="/grok-bot-for-car-dealerships">Back to the full guide →</a>
         </p>
@@ -381,11 +411,13 @@
           <h2>Book a call for prompts for your store</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

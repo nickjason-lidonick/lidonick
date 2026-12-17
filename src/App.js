@@ -130,9 +130,29 @@ const ROLES = [
     text: "Keep an eye on reviews and customer complaints, catch problems on the drive sooner, and cut down on daily reporting and email.",
   },
   {
-    label: "F&I and BDC",
-    href: "/ai-for-dealership-staff",
-    text: "Speed up the prep, paperwork and follow-up that keep you from your next customer.",
+    label: "Service advisors",
+    href: "/ai-for-service-advisors",
+    text: "Service advisors spend a big part of the day writing updates and explanations. An AI agent can draft them. The advisor reviews and sends.",
+  },
+  {
+    label: "F&I managers",
+    href: "/ai-for-f-and-i-managers",
+    text: "Speed up the prep, paperwork, and follow-up that keep you from your next customer.",
+  },
+  {
+    label: "BDC",
+    href: "/ai-for-bdc-follow-up",
+    text: "Your BDC already knows what a good follow-up looks like. The problem is volume.",
+  },
+  {
+    label: "Receptionists",
+    href: "/ai-for-dealership-receptionists",
+    text: "Help sort calls and messages to the right department, draft call-back notes, and keep track of who still needs a return call.",
+  },
+  {
+    label: "Controllers",
+    href: "/ai-for-dealership-controllers",
+    text: "Compare reports, summarize schedules, and draft month-end checklists, while the controller reviews and signs off.",
   },
 ];
 
@@ -231,6 +251,7 @@ function CallForm() {
           {error}
         </p>
       ) : null}
+      <p className="call-hint">Enter your name and either a phone number or email.</p>
       <label htmlFor="call-name">
         Name
         <input
@@ -275,6 +296,7 @@ function CallForm() {
           id="call-notes"
           name="notes"
           rows="4"
+          placeholder="Your role and what takes the most time each week"
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
         />
@@ -322,6 +344,7 @@ function BookCall({ className, onClick }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const guidesRef = useRef(null);
 
   useEffect(() => {
     const scrollToHash = () => {
@@ -335,6 +358,27 @@ export default function App() {
     scrollToHash();
     window.addEventListener("hashchange", scrollToHash);
     return () => window.removeEventListener("hashchange", scrollToHash);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" && guidesRef.current?.open) {
+        guidesRef.current.open = false;
+      }
+    };
+    const onPointerDown = (event) => {
+      const menu = guidesRef.current;
+      if (menu?.open && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, []);
 
   useEffect(() => {
@@ -381,10 +425,16 @@ export default function App() {
                 {item.label}
               </a>
             ))}
-            <details className="guides-menu">
+            <a className="guides-mobile" href="/guides" onClick={closeMenu}>
+              Guides
+            </a>
+            <details className="guides-menu" ref={guidesRef}>
               <summary>Guides</summary>
               <div className="guides-panel">
                 <GuideLinks onClick={closeMenu} />
+                <a className="guides-all" href="/guides" onClick={closeMenu}>
+                  All guides
+                </a>
               </div>
             </details>
             <BookCall className="button nav-cta" onClick={closeMenu} />
