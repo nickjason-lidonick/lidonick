@@ -99,6 +99,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -126,9 +127,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -142,7 +144,17 @@
         <h1>AI for Dealership Service Directors</h1>
         <p>A service director watches a lot at once: the drive, the technicians, parts, loaners, reviews, and customer complaints, plus the reports that go to the GM. Much of that means reading through emails and exports to find what matters.</p>
         <p>An AI agent can do the first read. It can watch for new reviews, sort customer complaints by urgency, and prepare a summary of tomorrow's drive, so you see the problems sooner and spend less time building reports.</p>
-        <h2>What an AI agent can do for a service director</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-an-ai-agent-can-do-for-a-service-director">What an AI agent can do for a service director</a></li>
+            <li><a href="#keep-customers-in-human-hands">Keep customers in human hands</a></li>
+            <li><a href="#no-subscription-required">No subscription required</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-an-ai-agent-can-do-for-a-service-director">What an AI agent can do for a service director</h2>
         <ul>
           <li><strong>Review alerts.</strong> Watch Google, Yelp, and other sites for new service reviews. Flag the negative ones right away, with a draft reply for your approval.</li>
           <li><strong>Complaint monitoring.</strong> Sort customer emails about service so the urgent ones get handled first.</li>
@@ -151,27 +163,35 @@
           <li><strong>Advisor support.</strong> Help advisors turn tech notes into clear customer updates. See <a href="/ai-for-service-advisors">AI for service advisors</a>.</li>
         </ul>
         <p>See <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>.</p>
-        <h2>Keep customers in human hands</h2>
+        <h2 id="keep-customers-in-human-hands">Keep customers in human hands</h2>
         <p>Draft replies to reviews and customers should always wait for a person to approve. We write that limit into the instructions and set approval rules so nothing goes out on its own.</p>
-        <h2>No subscription required</h2>
+        <h2 id="no-subscription-required">No subscription required</h2>
         <p>Lidonick helps service directors and service teams set up their own agents and prompts in AI tools they already have access to, for a one-time fee. No contracts, nothing monthly, and your DMS stays right where it is.</p>
         <p>See <a href="/ai-for-general-managers">AI for dealership general managers</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>and tell us what you'd like to catch sooner on the drive.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>Tell us what you'd like to catch sooner on the drive.</span></p>
 
-        <h2>Common questions</h2>
-        <h3>Can it post replies to reviews?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Can it post replies to reviews?</summary>
         <p>It can draft them. Posting waits for your approval.</p>
-        <h3>Does it connect to my service scheduler?</h3>
+          </details>
+          <details class="faq">
+            <summary>Does it connect to my service scheduler?</summary>
         <p>It usually works from the reports and exports your systems already produce. Either way, it works alongside them and doesn't replace them.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

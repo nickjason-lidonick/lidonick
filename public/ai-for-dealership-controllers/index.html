@@ -99,6 +99,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -126,9 +127,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -142,7 +144,17 @@
         <h1>AI for Dealership Controllers</h1>
         <p>The controller's office runs on detail. Month-end, schedules, receivables, payables, and reports for the dealer principal all have to tie out, and much of that work means comparing one report against another.</p>
         <p>An AI agent can help with the comparing and summarizing. Give it the exports you already pull and it can point out what doesn't match, summarize a schedule, or draft a checklist for a recurring close task. You still review and sign off. The agent just gets you to the questions faster.</p>
-        <h2>What an AI agent can do for a controller</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-an-ai-agent-can-do-for-a-controller">What an AI agent can do for a controller</a></li>
+            <li><a href="#careful-with-sensitive-data">Careful with sensitive data</a></li>
+            <li><a href="#owned-by-your-office">Owned by your office</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-an-ai-agent-can-do-for-a-controller">What an AI agent can do for a controller</h2>
         <ul>
           <li><strong>Report comparisons.</strong> Compare two exports, such as a schedule and a ledger report, and list the lines that don't match.</li>
           <li><strong>Schedule summaries.</strong> A short summary of what's open on receivables, payables, or deals in transit, built from the reports you choose.</li>
@@ -150,27 +162,35 @@
           <li><strong>Plain-language recaps.</strong> Turn a long report into a short summary for the dealer principal or GM, using only the figures in the file.</li>
           <li><strong>Vendor invoice sorting.</strong> Sort invoices and statements that arrive by email into a list for review.</li>
         </ul>
-        <h2>Careful with sensitive data</h2>
+        <h2 id="careful-with-sensitive-data">Careful with sensitive data</h2>
         <p>The office handles sensitive information. Keep customer Social Security numbers, bank details, and credit information out of any agent setup unless it fits your written security program under the <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314">FTC Safeguards Rule</a>. Start read-only, and only give an agent access to the reports the job needs.</p>
-        <h2>Owned by your office</h2>
+        <h2 id="owned-by-your-office">Owned by your office</h2>
         <p>Lidonick helps controllers and office staff set up their own agents and prompts in AI tools they already have access to, for a one-time fee. No subscriptions and no long-term contracts. Your accounting system and DMS stay right where they are. The agent works alongside them.</p>
         <p>See <a href="/ai-for-general-managers">AI for dealership general managers</a>, <a href="/cut-dealership-software-costs">How to cut dealership software costs</a>, and <a href="/how-dealership-ai-setup-works">how it works</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>and bring the report you compare by hand most often.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>Bring the report you compare by hand most often.</span></p>
 
-        <h2>Common questions</h2>
-        <h3>Will it post entries or change records?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Will it post entries or change records?</summary>
         <p>No. We set agents up to read and summarize. Changing records stays with your people.</p>
-        <h3>Is this only for franchise stores?</h3>
+          </details>
+          <details class="faq">
+            <summary>Is this only for franchise stores?</summary>
         <p>No. The work is the same at franchise stores and independent or used car dealerships.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

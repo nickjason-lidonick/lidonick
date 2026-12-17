@@ -55,6 +55,9 @@
       if (email) {
         body.email = email;
       }
+      if (form.elements.notes) {
+        body.notes = form.elements.notes.value.trim();
+      }
 
       fetch(endpoint, {
         method: "POST",
@@ -75,6 +78,30 @@
           button.disabled = false;
           showError("Something went wrong. Please try again.");
         });
+    });
+  });
+})();
+
+(function () {
+  var menus = document.querySelectorAll("details.guides-menu");
+  if (!menus.length) {
+    return;
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") {
+      return;
+    }
+    menus.forEach(function (menu) {
+      menu.open = false;
+    });
+  });
+
+  document.addEventListener("pointerdown", function (event) {
+    menus.forEach(function (menu) {
+      if (!menu.contains(event.target)) {
+        menu.open = false;
+      }
     });
   });
 })();

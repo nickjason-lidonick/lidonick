@@ -156,6 +156,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -183,9 +184,10 @@
                 <a href="/grok-bot-for-car-dealerships" aria-current="page">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -216,7 +218,21 @@
           </p>
         </aside>
 
-        <h2>What Grok Bot is, in dealership terms</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-grok-bot-is-in-dealership-terms">What Grok Bot is, in dealership terms</a></li>
+            <li><a href="#why-the-prompt-is-the-whole-game">Why the prompt is the whole game</a></li>
+            <li><a href="#how-each-role-in-the-store-can-use-an-ai-agent">How each role in the store can use an AI agent</a></li>
+            <li><a href="#how-to-get-started-safely">How to get started safely</a></li>
+            <li><a href="#grok-bot-or-another-agent">Grok Bot or another agent?</a></li>
+            <li><a href="#what-an-agent-shouldnt-do-at-a-dealership">What an agent shouldn't do at a dealership</a></li>
+            <li><a href="#how-lidonick-helps">How Lidonick helps</a></li>
+            <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-grok-bot-is-in-dealership-terms">What Grok Bot is, in dealership terms</h2>
         <p>Grok Bot is xAI's always-on AI agent, currently in beta. According to xAI's own launch post and docs:</p>
         <ul>
           <li>
@@ -257,7 +273,7 @@
           doesn't replace them.
         </p>
 
-        <h2>Why the prompt is the whole game</h2>
+        <h2 id="why-the-prompt-is-the-whole-game">Why the prompt is the whole game</h2>
         <p>
           Two dealers can set up the same agent and get completely different results. The
           difference is almost always the instructions.
@@ -279,7 +295,7 @@
           <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>.)
         </p>
 
-        <h2>How each role in the store can use an AI agent</h2>
+        <h2 id="how-each-role-in-the-store-can-use-an-ai-agent">How each role in the store can use an AI agent</h2>
         <p>
           These are starting points. Every store's reports, systems, and habits are different, so
           the exact setup changes from rooftop to rooftop.
@@ -371,7 +387,7 @@
           </li>
         </ul>
 
-        <h2>How to get started safely</h2>
+        <h2 id="how-to-get-started-safely">How to get started safely</h2>
         <ol>
           <li>
             <strong>Pick one job, for one person.</strong> Choose a single, specific task, like the
@@ -410,7 +426,7 @@
           </li>
         </ol>
 
-        <h2>Grok Bot or another agent?</h2>
+        <h2 id="grok-bot-or-another-agent">Grok Bot or another agent?</h2>
         <p>
           Grok Bot is one option. Other AI assistants and agents can handle some of the same work,
           and the right choice depends on the tools your store already uses and what your people
@@ -419,7 +435,7 @@
           instructions.
         </p>
 
-        <h2>What an agent shouldn't do at a dealership</h2>
+        <h2 id="what-an-agent-shouldnt-do-at-a-dealership">What an agent shouldn't do at a dealership</h2>
         <ul>
           <li>Send customer messages, quotes, or payment numbers without a person's approval.</li>
           <li>Make up inventory, pricing, or deal details. If a number isn't in the data, it should say so.</li>
@@ -430,7 +446,7 @@
           </li>
         </ul>
 
-        <h2>How Lidonick helps</h2>
+        <h2 id="how-lidonick-helps">How Lidonick helps</h2>
         <p>
           Lidonick is a dealer expert and prompt expert, not a software company. For a
           <strong>one-time fee</strong>, we work with you to set up <strong>your own</strong>
@@ -446,50 +462,65 @@
         <p>The goal is a store that depends less on big software companies, not more.</p>
         <p class="cta-line"><a class="button" href="#book">Book a call</a></p>
 
-        <h2>Frequently asked questions</h2>
-        <h3>What is Grok Bot?</h3>
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>What is Grok Bot?</summary>
         <p>
           Grok Bot is xAI's always-on AI agent. It has its own cloud computer, connects to apps
           like Gmail and Google Drive, can run tasks on a schedule, and asks for approval before
           consequential actions when you set it up to.
         </p>
-        <h3>Can Grok Bot work with my DMS or CRM?</h3>
+          </details>
+          <details class="faq">
+            <summary>Can Grok Bot work with my DMS or CRM?</summary>
         <p>
           Sometimes. Some dealer CRMs publish official connections, and Grok Bot also supports
           custom connections through MCP or an API. Many stores start with the reports and exports
           their DMS and CRM already produce. Either way, the agent works alongside those systems
           and doesn't replace them.
         </p>
-        <h3>Will an AI agent text or email my customers on its own?</h3>
+          </details>
+          <details class="faq">
+            <summary>Will an AI agent text or email my customers on its own?</summary>
         <p>
           Not if it's set up properly. Grok Bot supports "Ask first" rules that make actions like
           sending email wait for your approval. We recommend that anything customer-facing always
           goes to a person first.
         </p>
-        <h3>Is it safe to give an AI agent access to dealership data?</h3>
+          </details>
+          <details class="faq">
+            <summary>Is it safe to give an AI agent access to dealership data?</summary>
         <p>
           It can be, if you limit what it can reach. Start read-only, connect only what the job
           needs, use official sign-ins instead of shared passwords, and keep sensitive financing
           data out unless it fits your written security program under the FTC Safeguards Rule.
         </p>
-        <h3>Which roles at a dealership benefit most?</h3>
+          </details>
+          <details class="faq">
+            <summary>Which roles at a dealership benefit most?</summary>
         <p>
           Any role that spends time reading reports, chasing follow-ups, or watching inboxes and
           reviews. That includes GMs, sales managers, salespeople, service directors, F&amp;I
           managers, and BDC staff.
         </p>
-        <h3>Does Lidonick sell Grok Bot or any AI software?</h3>
+          </details>
+          <details class="faq">
+            <summary>Does Lidonick sell Grok Bot or any AI software?</summary>
         <p>
           No. Lidonick doesn't sell or resell any AI product and isn't affiliated with xAI. We help
           your staff set up and own their agents for a one-time fee, with no subscription or
           contract.
         </p>
-        <h3>How do I get started?</h3>
+          </details>
+          <details class="faq">
+            <summary>How do I get started?</summary>
         <p>
           Pick one job you'd love to stop doing by hand and <a href="#book">book a call</a>. We'll
           talk through whether an agent is a good fit for it.
         </p>
-
+          </details>
+        </div>
         <p class="next">
           <a href="/grok-bot-prompts-for-car-dealerships">Next: copy-ready prompts for every role →</a>
         </p>
@@ -497,11 +528,13 @@
           <h2>Book a call to set this up</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

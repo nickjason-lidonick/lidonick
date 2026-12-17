@@ -99,6 +99,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -126,9 +127,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -142,13 +144,24 @@
         <h1 class="statement">What an AI Agent Can Do for a Car Dealership</h1>
         <p>An AI agent is different from a chatbot. A chatbot answers a question and waits. An AI agent is given a job and works through it, much like handing a task to a new hire. It can read reports and emails, pull out what matters, and prepare the next step for a person to review.</p>
         <p>For a dealership, that means AI can take on real pieces of daily work, not just answer questions.</p>
-        <h2>AI agent vs. chatbot vs. assistant</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#ai-agent-vs-chatbot-vs-assistant">AI agent vs. chatbot vs. assistant</a></li>
+            <li><a href="#jobs-a-dealership-ai-agent-can-take-on">Jobs a dealership AI agent can take on</a></li>
+            <li><a href="#what-makes-an-agent-useful">What makes an agent useful</a></li>
+            <li><a href="#setting-up-agents-your-store-owns">Setting up agents your store owns</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="ai-agent-vs-chatbot-vs-assistant">AI agent vs. chatbot vs. assistant</h2>
         <ul>
           <li><strong>Chatbot:</strong> talks with website visitors. See <a href="/dealership-ai-chatbot">dealership AI chatbot</a>.</li>
           <li><strong>AI assistant:</strong> answers when you ask.</li>
           <li><strong>AI agent:</strong> works on a job you give it, can repeat it on a schedule, and brings the result back to a person.</li>
         </ul>
-        <h2>Jobs a dealership AI agent can take on</h2>
+        <h2 id="jobs-a-dealership-ai-agent-can-take-on">Jobs a dealership AI agent can take on</h2>
         <ul>
           <li>A GM's morning brief built from existing reports, CSVs, and forwarded emails</li>
           <li>Review alerts for Google, Yelp, and other sites</li>
@@ -157,27 +170,35 @@
           <li>Next-day prep for service</li>
           <li>Reminders about prep, paperwork, and follow-up for F&amp;I and the BDC</li>
         </ul>
-        <h2>What makes an agent useful</h2>
+        <h2 id="what-makes-an-agent-useful">What makes an agent useful</h2>
         <p>The instructions. An agent is only as good as its prompt. A good prompt covers the job, the sources, what counts as important, the format, and the limits, such as never sending a customer message or changing a record without approval. See <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>.</p>
-        <h2>Setting up agents your store owns</h2>
+        <h2 id="setting-up-agents-your-store-owns">Setting up agents your store owns</h2>
         <p>Lidonick helps dealership staff set up their own AI agents and workflows in AI tools they already have access to, which might be Grok Bot or another AI assistant or agent. Lidonick isn't affiliated with any AI company. We charge a one-time fee for the setup. No subscriptions, no long-term contracts, and your DMS and CRM stay right where they are. The agents live in your accounts.</p>
         <p>See <a href="/ai-for-car-dealerships">AI for car dealerships</a>, <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>, and <a href="/how-dealership-ai-setup-works">how it works</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>and pick the first job you'd like an agent to take on.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>Pick the first job you'd like an agent to take on.</span></p>
 
-        <h2>Common questions</h2>
-        <h3>Does an AI agent replace my DMS or CRM?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Does an AI agent replace my DMS or CRM?</summary>
         <p>No. It works alongside them, usually from the reports and exports they already produce.</p>
-        <h3>Will an agent contact customers on its own?</h3>
+          </details>
+          <details class="faq">
+            <summary>Will an agent contact customers on its own?</summary>
         <p>Not unless you decide it should. We set approval rules so customer messages wait for a person's OK.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

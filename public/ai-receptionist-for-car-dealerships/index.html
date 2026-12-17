@@ -99,6 +99,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -126,9 +127,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -142,14 +144,24 @@
         <h1 class="statement">AI Receptionist and Voice AI for Car Dealerships</h1>
         <p>An AI receptionist, sometimes called voice AI or an AI voice agent, is a tool that answers a dealership's phone calls. It can greet callers, answer common questions, take messages, and help book service or sales appointments, including when the desk is busy or closed.</p>
         <p>If you're looking at AI receptionists or voice AI for your store, here's what to know, and where AI can help the people who already answer your phones.</p>
-        <h2>What dealership voice AI usually does</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-dealership-voice-ai-usually-does">What dealership voice AI usually does</a></li>
+            <li><a href="#questions-to-ask-before-you-buy">Questions to ask before you buy</a></li>
+            <li><a href="#helping-the-receptionist-you-have">Helping the receptionist you have</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-dealership-voice-ai-usually-does">What dealership voice AI usually does</h2>
         <ul>
           <li>Answers calls and routes them to sales, service, or parts</li>
           <li>Answers common questions about hours and services</li>
           <li>Takes messages and collects caller details</li>
           <li>Helps schedule or confirm appointments</li>
         </ul>
-        <h2>Questions to ask before you buy</h2>
+        <h2 id="questions-to-ask-before-you-buy">Questions to ask before you buy</h2>
         <ul>
           <li>What happens when a caller wants a person?</li>
           <li>How does it handle a frustrated customer or a complaint?</li>
@@ -157,26 +169,34 @@
           <li>Is it a monthly subscription or a contract, and what does it connect to?</li>
           <li>Does it record calls, and how is that data stored?</li>
         </ul>
-        <h2>Helping the receptionist you have</h2>
+        <h2 id="helping-the-receptionist-you-have">Helping the receptionist you have</h2>
         <p>Many stores want to keep a person at the front desk and just make the work easier. An AI agent can help your receptionist turn call notes into clean messages for each department, sort a shared inbox, draft call-back notes, and list which messages still need a return call at the end of the day. See <a href="/ai-for-dealership-receptionists">AI for dealership receptionists</a>.</p>
         <p>Lidonick doesn't sell voice AI or phone systems. We help dealership staff set up their own AI agents and workflows in AI tools they already have access to, for a one-time fee. No subscriptions, no long-term contracts, and nothing to rip out.</p>
         <p>See <a href="/dealership-ai-chatbot">dealership AI chatbot</a>, <a href="/ai-for-bdc-follow-up">AI for BDC follow-up</a>, and <a href="/best-ai-for-car-dealerships">best AI for car dealerships</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>and tell us how calls and messages move through your store today.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>Tell us how calls and messages move through your store today.</span></p>
 
-        <h2>Common questions</h2>
-        <h3>Will an AI receptionist replace my front desk staff?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Will an AI receptionist replace my front desk staff?</summary>
         <p>That's a decision for each store. Either way, AI can help the people at the desk keep messages organized and followed up.</p>
-        <h3>Does Lidonick set up voice AI?</h3>
+          </details>
+          <details class="faq">
+            <summary>Does Lidonick set up voice AI?</summary>
         <p>No. We help your staff set up their own AI agents for their day-to-day work.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

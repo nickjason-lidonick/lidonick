@@ -107,6 +107,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -134,9 +135,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -151,7 +153,17 @@
         <p>Sales is a relationship job, but a lot of the day goes to keeping track: who you talked to, who drove a car and hasn't decided, who's a be-back, and who you promised to call on Thursday. When the list gets long, good prospects slip.</p>
         <p>An AI agent can keep that list for you. Each morning it can read the open-prospects export you already pull and build your follow-up list for the day: who you haven't contacted in a few days, whose test drive didn't turn into a deal, and who's due for a check-in. For each person it can note the vehicle they're interested in, the last touch, and one line you could open with.</p>
         <p>See <a href="/ai-for-car-sales">AI for car sales</a> and <a href="/ai-for-bdc-follow-up">AI for BDC follow-up</a>.</p>
-        <h2>What an AI agent can do for a salesperson</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-an-ai-agent-can-do-for-a-salesperson">What an AI agent can do for a salesperson</a></li>
+            <li><a href="#what-stays-with-you">What stays with you</a></li>
+            <li><a href="#no-new-subscription">No new subscription</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-an-ai-agent-can-do-for-a-salesperson">What an AI agent can do for a salesperson</h2>
         <ul>
           <li><strong>Daily follow-up list.</strong> Built from your prospect export, sorted so the people most likely to buy come first.</li>
           <li><strong>Draft follow-up texts and emails.</strong> Written in your voice, mentioning something specific from your notes. You read it, adjust it, and send it yourself.</li>
@@ -159,30 +171,40 @@
           <li><strong>Turning rough notes into clean ones.</strong> Paste in what you jotted after a test drive and get a tidy note for your CRM.</li>
           <li><strong>Inventory questions.</strong> Quick answers about what's on the lot, pulled from your inventory export or website.</li>
         </ul>
-        <h2>What stays with you</h2>
+        <h2 id="what-stays-with-you">What stays with you</h2>
         <p>The agent prepares. You decide. It shouldn't send a message to a customer on its own, and it should never quote a price or payment that isn't on the listing. Good setup means writing those limits into the instructions from day one. You're only as good as your prompt.</p>
         <p>See <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>.</p>
-        <h2>No new subscription</h2>
+        <h2 id="no-new-subscription">No new subscription</h2>
         <p>You don't need a new app to do this. The AI tools you already have access to can handle it once the instructions are right. Lidonick helps salespeople set up their own agents and prompts for a one-time fee. You can work with us on your own, or your manager can bring us in for the whole team. No subscriptions and no contracts, and your CRM stays right where it is.</p>
         <p>See <a href="/ai-for-dealership-staff">who we help</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>and tell us what part of your follow-up you'd most like off your plate.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>Tell us what part of your follow-up you'd most like off your plate.</span></p>
 
-        <h2>Common questions</h2>
-        <h3>Can I set this up myself as a salesperson?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Can I set this up myself as a salesperson?</summary>
         <p>Yes. We work with individuals in any role, not only whole stores.</p>
-        <h3>Will it text my customers for me?</h3>
+          </details>
+          <details class="faq">
+            <summary>Will it text my customers for me?</summary>
         <p>Not on its own. We set it up so drafts come to you and you decide what goes out.</p>
-        <h3>Does it replace my CRM?</h3>
+          </details>
+          <details class="faq">
+            <summary>Does it replace my CRM?</summary>
         <p>No. It works alongside your CRM, usually from the exports and reports your CRM already produces.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>

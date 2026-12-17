@@ -99,6 +99,7 @@
           <a href="/ai-consulting-for-car-dealerships">What we do</a>
           <a href="/how-dealership-ai-setup-works">How it works</a>
           <a href="/ai-for-dealership-staff">Who we help</a>
+          <a class="guides-mobile" href="/guides">Guides</a>
           <details class="guides-menu">
             <summary>Guides</summary>
             <div class="guides-panel">
@@ -126,9 +127,10 @@
                 <a href="/grok-bot-for-car-dealerships">Grok Bot for car dealerships</a>
                 <a href="/grok-bot-prompts-for-car-dealerships">Grok Bot prompts for car dealerships</a>
               </div>
+              <a class="guides-all" href="/guides">All guides</a>
             </div>
           </details>
-          <a class="button" href="/#book">Book a call</a>
+          <a class="button" href="#book">Book a call</a>
         </nav>
       </div>
     </header>
@@ -142,7 +144,17 @@
         <h1>AI for Dealership Receptionists</h1>
         <p>The receptionist is often the first person a customer talks to, and the person everyone in the store counts on to get messages to the right place. Calls for sales, service, parts, F&amp;I, and the GM all come through the same desk, along with walk-ins, deliveries, and questions from staff.</p>
         <p>An AI agent won't take your place at the front desk. What it can do is take some of the paperwork and sorting off it, so you can stay focused on the people in front of you.</p>
-        <h2>What an AI agent can do for a receptionist</h2>
+        <nav class="on-this-page" aria-label="On this page">
+          <p class="on-this-page-label">On this page</p>
+          <ul>
+            <li><a href="#what-an-ai-agent-can-do-for-a-receptionist">What an AI agent can do for a receptionist</a></li>
+            <li><a href="#what-it-shouldnt-do">What it shouldn't do</a></li>
+            <li><a href="#set-up-in-tools-you-already-have">Set up in tools you already have</a></li>
+            <li><a href="#common-questions">Common questions</a></li>
+          </ul>
+        </nav>
+
+        <h2 id="what-an-ai-agent-can-do-for-a-receptionist">What an AI agent can do for a receptionist</h2>
         <ul>
           <li><strong>Message summaries.</strong> Turn a stack of call notes into a clean list for each department: who called, what they needed, and the best number to reach them.</li>
           <li><strong>Routing guide.</strong> Keep a simple, up-to-date guide of who handles what, so a new hire at the desk can find the right person fast.</li>
@@ -150,27 +162,35 @@
           <li><strong>Shared inbox sorting.</strong> If the store has a general inbox, sort incoming messages by department and flag anything that sounds like a complaint.</li>
           <li><strong>Daily handoff.</strong> At the end of the day, a short list of messages that still need a call back.</li>
         </ul>
-        <h2>What it shouldn't do</h2>
+        <h2 id="what-it-shouldnt-do">What it shouldn't do</h2>
         <p>Customers should still reach a person when they want one. We set agents up to prepare and organize, not to answer for you. Anything that goes to a customer waits for someone to approve it.</p>
-        <h2>Set up in tools you already have</h2>
+        <h2 id="set-up-in-tools-you-already-have">Set up in tools you already have</h2>
         <p>This doesn't need a new phone system or a subscription. Lidonick helps dealership staff, including the front desk, set up their own agents and prompts in AI tools they already have access to, for a one-time fee. No contracts, and nothing changes in your DMS or CRM.</p>
         <p>See <a href="/dealership-ai-chatbot">dealership AI chatbot</a> and <a href="/ai-for-dealership-staff">who we help</a>.</p>
-        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>and tell us what eats the most time at your desk.</span></p>
+        <p class="cta-line"><a class="button" href="#book">Book a call</a><span>Tell us what eats the most time at your desk.</span></p>
         <p><em>Looking for information on AI receptionists or voice AI that answer the phones? See our guide to <a href="/ai-receptionist-for-car-dealerships">AI receptionists and voice AI for car dealerships</a>.</em></p>
-        <h2>Common questions</h2>
-        <h3>Will AI replace the receptionist?</h3>
+        <h2 id="common-questions">Common questions</h2>
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Will AI replace the receptionist?</summary>
         <p>No. The goal is to help the person at the desk, not replace them. Customers still get a person.</p>
-        <h3>Can a receptionist work with Lidonick directly?</h3>
+          </details>
+          <details class="faq">
+            <summary>Can a receptionist work with Lidonick directly?</summary>
         <p>Yes. We work with individuals in any role, as well as managers who want help for their team.</p>
+          </details>
+        </div>
         <aside class="call-close" id="book">
           <h2>Book a call and tell us your role</h2>
           <form class="call-form" novalidate>
             <p class="call-error" role="alert" hidden></p>
+            <p class="call-hint">Enter your name and either a phone number or email.</p>
             <div class="call-grid">
               <label for="call-name">Name<input id="call-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="call-phone">Phone<input id="call-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></label>
               <label for="call-email">Email<input id="call-email" name="email" type="email" autocomplete="email" inputmode="email" /></label>
             </div>
+            <label class="call-notes" for="call-notes">Notes<textarea id="call-notes" name="notes" rows="4" placeholder="Your role and what takes the most time each week"></textarea></label>
             <input class="call-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button class="button" type="submit">Book a call</button>
           </form>
