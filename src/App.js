@@ -26,32 +26,49 @@ const FOOTER_NAV = [
   { href: "#examples", label: "Examples" },
 ];
 
-const GUIDES = [
+const GUIDE_GROUPS = [
   {
-    href: "/grok-bot-for-car-dealerships",
-    label: "Grok Bot for car dealerships",
+    label: "By role",
+    guides: [
+      { href: "/ai-for-car-salespeople", label: "AI for car salespeople" },
+      { href: "/ai-for-sales-managers", label: "AI for sales managers" },
+      { href: "/ai-for-general-managers", label: "AI for general managers" },
+      { href: "/ai-for-service-directors", label: "AI for service directors" },
+      { href: "/ai-for-service-advisors", label: "AI for service advisors" },
+      { href: "/ai-for-f-and-i-managers", label: "AI for F&I managers" },
+      { href: "/ai-for-bdc-follow-up", label: "AI for BDC follow-up" },
+      { href: "/ai-for-dealership-receptionists", label: "AI for dealership receptionists" },
+      { href: "/ai-for-dealership-controllers", label: "AI for dealership controllers" },
+    ],
   },
   {
-    href: "/grok-bot-prompts-for-car-dealerships",
-    label: "Grok Bot prompts for car dealerships",
-  },
-  {
-    href: "/ai-for-bdc-follow-up",
-    label: "AI for BDC follow-up",
-  },
-  {
-    href: "/cut-dealership-software-costs",
-    label: "Cut dealership software costs",
-  },
-  {
-    href: "/ai-for-service-advisors",
-    label: "AI for service advisors",
-  },
-  {
-    href: "/ai-for-f-and-i-managers",
-    label: "AI for F&I managers",
+    label: "By topic",
+    guides: [
+      { href: "/ai-for-car-dealerships", label: "AI for car dealerships" },
+      { href: "/ai-for-car-sales", label: "AI for car sales" },
+      { href: "/best-ai-for-car-dealerships", label: "Best AI for car dealerships" },
+      { href: "/dealership-ai-chatbot", label: "Dealership AI chatbot" },
+      { href: "/ai-receptionist-for-car-dealerships", label: "AI receptionist for car dealerships" },
+      { href: "/ai-agent-for-car-dealerships", label: "AI agent for car dealerships" },
+      { href: "/cut-dealership-software-costs", label: "Cut dealership software costs" },
+      { href: "/grok-bot-for-car-dealerships", label: "Grok Bot for car dealerships" },
+      { href: "/grok-bot-prompts-for-car-dealerships", label: "Grok Bot prompts for car dealerships" },
+    ],
   },
 ];
+
+function GuideLinks({ onClick }) {
+  return GUIDE_GROUPS.map((group) => (
+    <div key={group.label} className="guides-group">
+      <p className="guides-label">{group.label}</p>
+      {group.guides.map((guide) => (
+        <a key={guide.href} href={guide.href} onClick={onClick}>
+          {guide.label}
+        </a>
+      ))}
+    </div>
+  ));
+}
 
 const DIFFERENCES = [
   {
@@ -353,11 +370,7 @@ export default function App() {
             <details className="guides-menu">
               <summary>Guides</summary>
               <div className="guides-panel">
-                {GUIDES.map((guide) => (
-                  <a key={guide.href} href={guide.href} onClick={closeMenu}>
-                    {guide.label}
-                  </a>
-                ))}
+                <GuideLinks onClick={closeMenu} />
               </div>
             </details>
             <BookCall className="button nav-cta" onClick={closeMenu} />
@@ -523,11 +536,7 @@ export default function App() {
           </nav>
           <nav aria-label="Guides">
             <p className="footer-label">Guides</p>
-            {GUIDES.map((guide) => (
-              <a key={guide.href} href={guide.href}>
-                {guide.label}
-              </a>
-            ))}
+            <GuideLinks />
           </nav>
         </div>
       </footer>

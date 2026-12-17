@@ -21,6 +21,19 @@ Contact: book a call at https://www.lidonick.com/#book.
 - [AI for Dealership Service Advisors | Lidonick](https://www.lidonick.com/ai-for-service-advisors): Service advisors spend a big part of the day writing. An AI agent can draft the messages they review and send.
 - [AI for Dealership F&I Managers | Lidonick](https://www.lidonick.com/ai-for-f-and-i-managers): F&I is detail work under time pressure. An AI agent can prep the deal while the manager stays in control.
 
+- [AI for Car Salespeople | Lidonick](https://www.lidonick.com/ai-for-car-salespeople): AI for car salespeople: a daily follow-up list, draft texts and emails in your voice, and prep before a customer walks in, set up in AI tools you already have.
+- [AI for Dealership Sales Managers | Lidonick](https://www.lidonick.com/ai-for-sales-managers): AI for dealership sales managers: pace by salesperson, open-deal and follow-up gaps, and desk prep before the sales meeting, without building the report yourself.
+- [AI for Dealership Receptionists | Lidonick](https://www.lidonick.com/ai-for-dealership-receptionists): AI for dealership receptionists: help route messages to the right person, draft call-back notes, and keep track of who's waiting, using AI tools you already have.
+- [AI for Dealership Controllers and Office Managers | Lidonick](https://www.lidonick.com/ai-for-dealership-controllers): AI for dealership controllers and office managers: help reconcile reports, summarize schedules, and draft recurring checklists, set up in AI tools you already have.
+- [AI for Dealership General Managers | Lidonick](https://www.lidonick.com/ai-for-general-managers): AI for dealership general managers: a morning brief on units, pace, salesperson performance, and the service drive, built from the reports you already get.
+- [AI for Dealership Service Directors | Lidonick](https://www.lidonick.com/ai-for-service-directors): AI for dealership service directors: review alerts, complaint monitoring, next-day drive prep, and less daily reporting, set up in AI tools you already have.
+- [AI for Car Dealerships: A Practical Guide | Lidonick](https://www.lidonick.com/ai-for-car-dealerships): How car dealerships are using AI today: morning briefs, review alerts, follow-up drafts, and service prep, set up by your own staff for a one-time fee.
+- [Best AI for Car Dealerships: How to Choose | Lidonick](https://www.lidonick.com/best-ai-for-car-dealerships): Looking for the best AI for car dealerships? Questions to ask before you buy, what to compare, and when your own staff can set up AI for a one-time fee.
+- [Dealership AI Chatbot Guide | Lidonick](https://www.lidonick.com/dealership-ai-chatbot): What a dealership AI chatbot does, where it helps, and how AI agents that work behind the scenes for your staff can handle follow-ups, reviews, and reports.
+- [AI Receptionist and Voice AI for Car Dealerships | Lidonick](https://www.lidonick.com/ai-receptionist-for-car-dealerships): What an AI receptionist or voice AI does for a car dealership, questions to ask before buying, and how your front desk can use AI to handle messages and follow-ups.
+- [AI Agent for Car Dealerships: What It Does | Lidonick](https://www.lidonick.com/ai-agent-for-car-dealerships): What an AI agent for car dealerships is, how it differs from a chatbot, what jobs it can take on, and how your staff can set up their own for a one-time fee.
+- [AI for Car Sales: Follow-Ups, Prep, and the Desk | Lidonick](https://www.lidonick.com/ai-for-car-sales): How AI helps car sales: follow-up lists, draft texts and emails, pre-appointment prep, and desk reports for sales managers, set up by your team for a one-time fee.
+
 ## Optional
 
 - [Book a call](https://www.lidonick.com/#book): Start with a call about your role and the work you want AI to take off your plate
