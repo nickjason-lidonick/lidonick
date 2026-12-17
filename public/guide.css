@@ -219,21 +219,21 @@ li {
 }
 
 .nav a.button {
-  min-height: 3.05rem;
-  padding: 0.72rem 1.4rem;
-  font-size: 1.0625rem;
+  font-size: 1.2rem;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.55rem 1.1rem;
+  min-height: 3.6rem;
+  padding: 0.95rem 1.7rem;
   border-radius: 6px;
   border: 1px solid var(--navy);
   background: var(--navy);
   color: #fff;
+  font-family: inherit;
+  font-size: 1.2rem;
   font-weight: 600;
   text-decoration: none;
   line-height: 1.2;
@@ -342,6 +342,7 @@ p {
 }
 
 .prose a.button {
+  margin: 0;
   color: #fff;
   text-decoration: none;
 }
@@ -389,6 +390,42 @@ p {
   font-family: var(--serif);
   font-size: 1.35rem;
   line-height: 1.35;
+}
+
+.related {
+  margin: 2.25rem 0 0.5rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.related h2 {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.55rem;
+}
+
+.related ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.related li {
+  margin: 0.4rem 0;
+}
+
+.prose p.cta-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 1.6rem 0 0.35rem;
+}
+
+.prose p.cta-line .button {
+  margin: 0;
 }
 
 .call-close {
@@ -614,7 +651,8 @@ p {
     font-size: 1.08rem;
   }
 
-  .prose .button {
+  .prose button.button,
+  .prose p.cta-line .button {
     width: 100%;
   }
 

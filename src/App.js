@@ -111,22 +111,27 @@ const STEPS = [
 const ROLES = [
   {
     label: "Salespeople",
+    href: "/ai-for-car-salespeople",
     text: "Stay on top of follow-ups, draft texts and emails faster, prep before a customer walks in, and keep your pipeline organized.",
   },
   {
     label: "Sales managers",
+    href: "/ai-for-sales-managers",
     text: "See how each person is pacing against goal and get the numbers you need without building the report yourself.",
   },
   {
     label: "General managers",
+    href: "/ai-for-general-managers",
     text: "Start each morning with a brief on units, pace against manufacturer objectives and selling days, salesperson performance, the service drive, and anything that needs your attention.",
   },
   {
     label: "Service directors",
+    href: "/ai-for-service-directors",
     text: "Keep an eye on reviews and customer complaints, catch problems on the drive sooner, and cut down on daily reporting and email.",
   },
   {
     label: "F&I and BDC",
+    href: "/ai-for-dealership-staff",
     text: "Speed up the prep, paperwork and follow-up that keep you from your next customer.",
   },
 ];
@@ -290,6 +295,15 @@ function CallForm() {
   );
 }
 
+function ReadMore({ href, about }) {
+  return (
+    <a className="more" href={href}>
+      Read more
+      <span className="visually-hidden"> {about}</span>
+    </a>
+  );
+}
+
 function BookCall({ className, onClick }) {
   const href = bookingHref();
   const external = /^https?:\/\//i.test(href);
@@ -413,12 +427,18 @@ export default function App() {
               <p className="kicker">The problem</p>
               <h2 id="problem-title">Dealers are paying for software they could build themselves.</h2>
             </div>
-            <p>
-              Every year brings another subscription, another long-term contract, and another
-              tool that only does part of the job. Meanwhile, today's AI assistants can already
-              handle much of that work, as long as they're set up with the right instructions.
-              Most stores just don't have the time or the know-how to do it.
-            </p>
+            <div>
+              <p>
+                Every year brings another subscription, another long-term contract, and another
+                tool that only does part of the job. Meanwhile, today's AI assistants can already
+                handle much of that work, as long as they're set up with the right instructions.
+                Most stores just don't have the time or the know-how to do it.
+              </p>
+              <ReadMore
+                href="/the-problem-with-dealership-software"
+                about="about the problem"
+              />
+            </div>
           </div>
         </section>
 
@@ -428,12 +448,18 @@ export default function App() {
               <p className="kicker">What we do</p>
               <h2 id="what-title">Dealer experience plus prompt expertise.</h2>
             </div>
-            <p>
-              We know how a dealership runs, and we know how to talk to AI. We sit down with your
-              people, learn where their time goes, and build agents and agentic workflows in your
-              own AI tools to take that work off their plate. When we're done, everything belongs
-              to you.
-            </p>
+            <div>
+              <p>
+                We know how a dealership runs, and we know how to talk to AI. We sit down with your
+                people, learn where their time goes, and build agents and agentic workflows in your
+                own AI tools to take that work off their plate. When we're done, everything belongs
+                to you.
+              </p>
+              <ReadMore
+                href="/ai-consulting-for-car-dealerships"
+                about="about what we do"
+              />
+            </div>
           </div>
         </section>
 
@@ -473,6 +499,7 @@ export default function App() {
                 </li>
               ))}
             </ol>
+            <ReadMore href="/how-dealership-ai-setup-works" about="about how it works" />
           </div>
         </section>
 
@@ -481,11 +508,14 @@ export default function App() {
             <div className="section-head">
               <p className="kicker">Who we help</p>
               <h2 id="who-title">Help for every seat in the store.</h2>
+              <ReadMore href="/ai-for-dealership-staff" about="about who we help" />
             </div>
             <div className="role-sheet">
               {ROLES.map((role) => (
                 <article key={role.label} className="role">
-                  <h3>{role.label}</h3>
+                  <h3>
+                    <a href={role.href}>{role.label}</a>
+                  </h3>
                   <p>{role.text}</p>
                 </article>
               ))}
@@ -504,6 +534,32 @@ export default function App() {
                 <li key={example}>{example}</li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <div className="mid-cta">
+          <div className="wrap">
+            <BookCall className="button" />
+          </div>
+        </div>
+
+        <section className="section guides-home" aria-labelledby="guides-title">
+          <div className="wrap">
+            <h2 id="guides-title">Guides</h2>
+            <div className="guide-index">
+              {GUIDE_GROUPS.map((group) => (
+                <div key={group.label}>
+                  <h3>{group.label}</h3>
+                  <ul>
+                    {group.guides.map((guide) => (
+                      <li key={guide.href}>
+                        <a href={guide.href}>{guide.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
