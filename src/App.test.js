@@ -189,6 +189,28 @@ test("opens and closes the section menu", () => {
   expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
+test("lists every new guide in the menu and footer", () => {
+  render(<App />);
+  [
+    ["AI for car salespeople", "/ai-for-car-salespeople"],
+    ["AI for sales managers", "/ai-for-sales-managers"],
+    ["AI for general managers", "/ai-for-general-managers"],
+    ["AI for service directors", "/ai-for-service-directors"],
+    ["AI for dealership receptionists", "/ai-for-dealership-receptionists"],
+    ["AI for dealership controllers", "/ai-for-dealership-controllers"],
+    ["AI for car dealerships", "/ai-for-car-dealerships"],
+    ["AI for car sales", "/ai-for-car-sales"],
+    ["Best AI for car dealerships", "/best-ai-for-car-dealerships"],
+    ["Dealership AI chatbot", "/dealership-ai-chatbot"],
+    ["AI receptionist for car dealerships", "/ai-receptionist-for-car-dealerships"],
+    ["AI agent for car dealerships", "/ai-agent-for-car-dealerships"],
+  ].forEach(([label, href]) => {
+    const links = screen.getAllByRole("link", { name: new RegExp(`^${label}$`, "i") });
+    expect(links.length).toBeGreaterThan(1);
+    links.forEach((link) => expect(link).toHaveAttribute("href", href));
+  });
+});
+
 test("document title and descriptions use the approved line", () => {
   const html = read("../public/index.html");
   const manifest = JSON.parse(read("../public/manifest.json"));

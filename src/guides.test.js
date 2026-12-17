@@ -146,6 +146,18 @@ test("sitemap, robots, and llms.txt list the public pages", () => {
     "public/cut-dealership-software-costs/index.html",
     "public/ai-for-service-advisors/index.html",
     "public/ai-for-f-and-i-managers/index.html",
+    "public/ai-for-car-salespeople/index.html",
+    "public/ai-for-sales-managers/index.html",
+    "public/ai-for-dealership-receptionists/index.html",
+    "public/ai-for-dealership-controllers/index.html",
+    "public/ai-for-general-managers/index.html",
+    "public/ai-for-service-directors/index.html",
+    "public/ai-for-car-dealerships/index.html",
+    "public/best-ai-for-car-dealerships/index.html",
+    "public/dealership-ai-chatbot/index.html",
+    "public/ai-receptionist-for-car-dealerships/index.html",
+    "public/ai-agent-for-car-dealerships/index.html",
+    "public/ai-for-car-sales/index.html",
   ];
   const alt = "Lidonick - Your store's AI, set up the right way";
   pages.forEach((file) => {
@@ -353,4 +365,72 @@ test("the four new guide pages are listed and keep the booking form markup", () 
     expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-11-17</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
   });
+});
+
+const NEW_GUIDES = [
+  ["public/ai-for-car-salespeople/index.html", "/ai-for-car-salespeople", "AI for Car Salespeople | Lidonick", "AI for Car Salespeople", "Sales is a relationship job, but a lot of the day goes to keeping track:"],
+  ["public/ai-for-sales-managers/index.html", "/ai-for-sales-managers", "AI for Dealership Sales Managers | Lidonick", "AI for Dealership Sales Managers", "A sales manager's day runs on numbers:"],
+  ["public/ai-for-dealership-receptionists/index.html", "/ai-for-dealership-receptionists", "AI for Dealership Receptionists | Lidonick", "AI for Dealership Receptionists", "The receptionist is often the first person a customer talks to,"],
+  ["public/ai-for-dealership-controllers/index.html", "/ai-for-dealership-controllers", "AI for Dealership Controllers and Office Managers | Lidonick", "AI for Dealership Controllers", "The controller's office runs on detail."],
+  ["public/ai-for-general-managers/index.html", "/ai-for-general-managers", "AI for Dealership General Managers | Lidonick", "AI for Dealership General Managers", "A GM needs to know how the store is doing before the first meeting,"],
+  ["public/ai-for-service-directors/index.html", "/ai-for-service-directors", "AI for Dealership Service Directors | Lidonick", "AI for Dealership Service Directors", "A service director watches a lot at once:"],
+  ["public/ai-for-car-dealerships/index.html", "/ai-for-car-dealerships", "AI for Car Dealerships: A Practical Guide | Lidonick", "AI for Car Dealerships: A Practical Guide", "More dealers are asking how car dealerships are using AI,"],
+  ["public/best-ai-for-car-dealerships/index.html", "/best-ai-for-car-dealerships", "Best AI for Car Dealerships: How to Choose | Lidonick", "How to Choose the Best AI for Your Car Dealership", "Search for the best AI for car dealerships and you'll find a long list of products,"],
+  ["public/dealership-ai-chatbot/index.html", "/dealership-ai-chatbot", "Dealership AI Chatbot Guide | Lidonick", "Dealership AI Chatbots and the AI Behind the Scenes", "A dealership AI chatbot is usually the chat window on a dealer's website."],
+  ["public/ai-receptionist-for-car-dealerships/index.html", "/ai-receptionist-for-car-dealerships", "AI Receptionist and Voice AI for Car Dealerships | Lidonick", "AI Receptionist and Voice AI for Car Dealerships", "An AI receptionist, sometimes called voice AI or an AI voice agent, is a tool that answers a dealership's phone calls."],
+  ["public/ai-agent-for-car-dealerships/index.html", "/ai-agent-for-car-dealerships", "AI Agent for Car Dealerships: What It Does | Lidonick", "What an AI Agent Can Do for a Car Dealership", "An AI agent is different from a chatbot."],
+  ["public/ai-for-car-sales/index.html", "/ai-for-car-sales", "AI for Car Sales: Follow-Ups, Prep, and the Desk | Lidonick", "AI for Car Sales", "Car sales depends on follow-up, and follow-up depends on keeping track."],
+];
+
+test("the twelve new guide pages keep the approved copy, nav, and booking form", () => {
+  const sitemap = read("public/sitemap.xml");
+  const llms = read("public/llms.txt");
+  const app = read("src/App.js");
+  expect(read("public/book-form.js")).toContain("https://formspree.io/f/mpqbobry");
+  expect(read("public/ai-for-f-and-i-managers/index.html")).toContain("<h1>AI for F&amp;I Managers</h1>");
+
+  NEW_GUIDES.forEach(([file, pathName, title, h1, opening]) => {
+    const html = read(file);
+    const text = html
+      .replace(/<script[\s\S]*?<\/script>/g, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/\s+/g, " ");
+    expect(html.match(/<title>([^<]*)<\/title>/)[1]).toBe(title);
+    expect(html).toMatch(new RegExp(`<h1(?: class="statement")?>${h1}</h1>`));
+    expect(html).toContain(`rel="canonical" href="https://www.lidonick.com${pathName}"`);
+    expect(html).toContain(`property="og:url" content="https://www.lidonick.com${pathName}"`);
+    expect(html).toContain('src="/book-form.js"');
+    expect(html).toContain('class="call-form"');
+    expect(html).toContain('name="name"');
+    expect(html).toContain('name="phone"');
+    expect(html).toContain('name="email"');
+    expect(html).not.toContain('name="notes"');
+    expect(html).not.toContain("formspree.io");
+    expect(html).not.toMatch(/\bNick\b|Nicholas|Nick Jason/);
+    expect(text).toContain(opening);
+    expect(text).toContain("Book a call and tell us your role");
+    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-12-17</lastmod>`);
+    expect(llms).toContain(`https://www.lidonick.com${pathName}`);
+    expect(llms).toContain(title);
+    expect(app).toContain(`href: "${pathName}"`);
+    expect(html).toContain(`href="${pathName}"`);
+    expect(read("public/ai-for-bdc-follow-up/index.html")).toContain(`href="${pathName}"`);
+    JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  });
+
+  expect(llms).not.toMatch(/\bNick\b|Nicholas|Nick Jason|Founded by/);
+  const problem = read("public/the-problem-with-dealership-software/index.html");
+  expect(problem).toContain("Guides for cutting software costs with AI");
+  expect(problem).toContain('href="/best-ai-for-car-dealerships"');
+  expect(read("public/ai-consulting-for-car-dealerships/index.html")).toContain("Guides to dealership AI");
+  const how = read("public/how-dealership-ai-setup-works/index.html");
+  expect(how).toContain("Guides by role and topic");
+  expect(how).toContain("Want more background first?");
+  const staff = read("public/ai-for-dealership-staff/index.html");
+  expect(staff).toContain("<h2>AI for dealership receptionists</h2>");
+  expect(staff).toContain("<h2>AI for dealership controllers</h2>");
+  expect(staff).toContain('href="/ai-for-car-salespeople"');
+  expect(staff).toContain("For an overview, read");
+  expect(staff).toContain("<h2>AI for F&amp;I managers</h2>");
 });
