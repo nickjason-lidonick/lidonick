@@ -26,6 +26,100 @@ const FOOTER_NAV = [
   { href: "#examples", label: "Examples" },
 ];
 
+const PROBLEM_LINKS = [
+  {
+    href: "/the-problem-with-dealership-software",
+    label: "The problem with dealership software",
+    featured: true,
+  },
+  { href: "/cut-dealership-software-costs", label: "Cut dealership software costs" },
+  { href: "/best-ai-for-car-dealerships", label: "Best AI for car dealerships" },
+  { href: "/dealership-ai-chatbot", label: "Dealership AI chatbot" },
+];
+
+const WHAT_LINKS = [
+  {
+    href: "/ai-consulting-for-car-dealerships",
+    label: "AI consulting for car dealerships",
+    featured: true,
+  },
+  { href: "/ai-for-car-dealerships", label: "AI for car dealerships" },
+  { href: "/ai-agent-for-car-dealerships", label: "AI agent for car dealerships" },
+  { href: "/ai-receptionist-for-car-dealerships", label: "AI receptionist and voice AI" },
+  { href: "/ai-for-car-sales", label: "AI for car sales" },
+];
+
+const HOW_LINKS = [
+  {
+    href: "/how-dealership-ai-setup-works",
+    label: "How dealership AI setup works",
+    featured: true,
+  },
+  { href: "/grok-bot-for-car-dealerships", label: "Grok Bot for car dealerships" },
+  { href: "/grok-bot-prompts-for-car-dealerships", label: "Grok Bot prompts for car dealerships" },
+  { href: "#examples", label: "Examples" },
+];
+
+const WHO_LINKS = [
+  { href: "/ai-for-dealership-staff", label: "All dealership roles", featured: true },
+  { href: "/ai-for-car-salespeople", label: "Salespeople" },
+  { href: "/ai-for-sales-managers", label: "Sales managers" },
+  { href: "/ai-for-general-managers", label: "General managers" },
+  { href: "/ai-for-service-directors", label: "Service directors" },
+  { href: "/ai-for-service-advisors", label: "Service advisors" },
+  { href: "/ai-for-f-and-i-managers", label: "F&I managers" },
+  { href: "/ai-for-bdc-follow-up", label: "BDC follow-up" },
+  { href: "/ai-for-dealership-receptionists", label: "Receptionists" },
+  { href: "/ai-for-dealership-controllers", label: "Controllers" },
+];
+
+function keepPanelInView(menu) {
+  const panel = menu.querySelector(".nav-panel");
+  if (!panel) {
+    return;
+  }
+  panel.style.marginLeft = "";
+  const compact =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(max-width: 1040px)").matches;
+  if (!menu.open || compact) {
+    return;
+  }
+  const pad = 16;
+  const rect = panel.getBoundingClientRect();
+  let shift = 0;
+  if (rect.right > window.innerWidth - pad) {
+    shift -= rect.right - (window.innerWidth - pad);
+  }
+  if (rect.left + shift < pad) {
+    shift += pad - (rect.left + shift);
+  }
+  if (shift) {
+    panel.style.marginLeft = `${shift}px`;
+  }
+}
+
+function closeNavMenus(nav, except) {
+  nav?.querySelectorAll("details.nav-menu").forEach((menu) => {
+    if (menu !== except) {
+      menu.open = false;
+    }
+  });
+}
+
+function NavLinks({ items, onClick }) {
+  return items.map((item) => (
+    <a
+      key={item.href}
+      className={item.featured ? "nav-featured" : undefined}
+      href={item.href}
+      onClick={onClick}
+    >
+      {item.label}
+    </a>
+  ));
+}
+
 const GUIDE_GROUPS = [
   {
     label: "By role",
@@ -344,7 +438,7 @@ function BookCall({ className, onClick }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const guidesRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const scrollToHash = () => {
@@ -361,23 +455,50 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) {
+      return undefined;
+    }
+
+    const menus = [...nav.querySelectorAll("details.nav-menu")];
+
+    const onSummaryClick = (event) => {
+      event.preventDefault();
+      const menu = event.currentTarget.parentElement;
+      const willOpen = !menu.open;
+      if (willOpen) {
+        closeNavMenus(nav, menu);
+      }
+      menu.open = willOpen;
+      keepPanelInView(menu);
+    };
     const onKeyDown = (event) => {
-      if (event.key === "Escape" && guidesRef.current?.open) {
-        guidesRef.current.open = false;
+      if (event.key === "Escape") {
+        closeNavMenus(nav);
       }
     };
     const onPointerDown = (event) => {
-      const menu = guidesRef.current;
-      if (menu?.open && !menu.contains(event.target)) {
-        menu.open = false;
+      if (!nav.contains(event.target)) {
+        closeNavMenus(nav);
       }
     };
+    const onResize = () => {
+      menus.forEach((menu) => keepPanelInView(menu));
+    };
 
+    menus.forEach((menu) => {
+      menu.querySelector("summary")?.addEventListener("click", onSummaryClick);
+    });
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
     return () => {
+      menus.forEach((menu) => {
+        menu.querySelector("summary")?.removeEventListener("click", onSummaryClick);
+      });
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -419,22 +540,46 @@ export default function App() {
           >
             {menuOpen ? "Close" : "Menu"}
           </button>
-          <nav id="site-nav" className={menuOpen ? "nav open" : "nav"} aria-label="Primary">
-            {NAV.map((item) => (
-              <a key={item.href} href={item.href} onClick={closeMenu}>
-                {item.label}
-              </a>
-            ))}
+          <nav
+            id="site-nav"
+            ref={navRef}
+            className={menuOpen ? "nav open" : "nav"}
+            aria-label="Primary"
+          >
+            <details className="nav-menu">
+              <summary>The problem</summary>
+              <div className="nav-panel">
+                <NavLinks items={PROBLEM_LINKS} onClick={closeMenu} />
+              </div>
+            </details>
+            <details className="nav-menu">
+              <summary>What we do</summary>
+              <div className="nav-panel">
+                <NavLinks items={WHAT_LINKS} onClick={closeMenu} />
+              </div>
+            </details>
+            <details className="nav-menu">
+              <summary>How it works</summary>
+              <div className="nav-panel">
+                <NavLinks items={HOW_LINKS} onClick={closeMenu} />
+              </div>
+            </details>
+            <details className="nav-menu nav-menu-wide">
+              <summary>Who we help</summary>
+              <div className="nav-panel nav-panel-wide">
+                <NavLinks items={WHO_LINKS} onClick={closeMenu} />
+              </div>
+            </details>
             <a className="guides-mobile" href="/guides" onClick={closeMenu}>
               Guides
             </a>
-            <details className="guides-menu" ref={guidesRef}>
+            <details className="nav-menu guides-menu nav-menu-wide">
               <summary>Guides</summary>
-              <div className="guides-panel">
-                <GuideLinks onClick={closeMenu} />
-                <a className="guides-all" href="/guides" onClick={closeMenu}>
+              <div className="nav-panel guides-panel nav-panel-wide">
+                <a className="guides-all nav-featured" href="/guides" onClick={closeMenu}>
                   All guides
                 </a>
+                <GuideLinks onClick={closeMenu} />
               </div>
             </details>
             <BookCall className="button nav-cta" onClick={closeMenu} />

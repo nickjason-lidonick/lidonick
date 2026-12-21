@@ -116,7 +116,9 @@ test("presents one-time setup for a store's own AI, not a product for sale", () 
     ["Receptionists", "/ai-for-dealership-receptionists"],
     ["Controllers", "/ai-for-dealership-controllers"],
   ].forEach(([label, href]) => {
-    expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    screen.getAllByRole("link", { name: label }).forEach((link) => {
+      expect(link).toHaveAttribute("href", href);
+    });
   });
   expect(screen.getByRole("link", { name: "All guides" })).toHaveAttribute("href", "/guides");
   expect(screen.getByRole("link", { name: "Guides" })).toHaveAttribute("href", "/guides");
@@ -202,7 +204,7 @@ test("booking href stays empty-safe and uses a provided url", () => {
   expect(bookingHref("https://example.com/book")).toBe("https://example.com/book");
 });
 
-test("closes the guides menu on escape and outside click", () => {
+test("closes nav dropdowns on escape and outside click", () => {
   render(<App />);
   const menu = document.querySelector("details.guides-menu");
   menu.open = true;
@@ -228,7 +230,9 @@ test("opens and closes the section menu", () => {
   expect(menu).toHaveAttribute("aria-expanded", "true");
 
   const primary = screen.getByRole("navigation", { name: /primary/i });
-  fireEvent.click(within(primary).getByRole("link", { name: /^what we do$/i }));
+  fireEvent.click(
+    within(primary).getByRole("link", { name: /^ai consulting for car dealerships$/i })
+  );
   expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
