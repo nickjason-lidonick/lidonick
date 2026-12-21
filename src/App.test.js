@@ -272,7 +272,7 @@ test("document title and descriptions use the approved line", () => {
   const appSource = read("App.js");
 
   const description =
-    "Dealers are paying for software they could build themselves. Lidonick helps dealership staff set up their own AI agents and workflows for a one-time fee. No subscriptions. Book a call.";
+    "Dealers pay for software they could build themselves. Lidonick helps your staff set up their own AI agents for a one-time fee. No subscriptions. Book a call.";
 
   expect(html.match(/<title>([^<]*)<\/title>/)[1]).toBe(TITLE);
   ["property=\"og:title\"", "name=\"twitter:title\""].forEach((attribute) => {
