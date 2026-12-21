@@ -89,9 +89,15 @@ test("presents one-time setup for a store's own AI, not a product for sale", () 
     ["Who we help", "/ai-for-dealership-staff"],
   ].forEach(([label, href]) => {
     screen.getAllByRole("link", { name: label }).forEach((link) => {
+      if (label === "How it works" && link.getAttribute("href") === "#how") {
+        return;
+      }
       expect(link).toHaveAttribute("href", href);
     });
   });
+  expect(
+    screen.getAllByRole("link", { name: /^how it works$/i }).some((link) => link.getAttribute("href") === "#how")
+  ).toBe(true);
   expect(screen.getByRole("link", { name: "How it's different" })).toHaveAttribute("href", "#different");
   expect(screen.getAllByRole("link", { name: "Grok Bot for car dealerships" }).length).toBeGreaterThan(0);
   expect(screen.getAllByRole("link", { name: "Grok Bot prompts for car dealerships" }).length).toBeGreaterThan(0);
@@ -120,7 +126,9 @@ test("presents one-time setup for a store's own AI, not a product for sale", () 
       expect(link).toHaveAttribute("href", href);
     });
   });
-  expect(screen.getByRole("link", { name: "All guides" })).toHaveAttribute("href", "/guides");
+  screen.getAllByRole("link", { name: "All guides" }).forEach((link) => {
+    expect(link).toHaveAttribute("href", "/guides");
+  });
   expect(screen.getByRole("link", { name: "Guides" })).toHaveAttribute("href", "/guides");
   expect(document.body).not.toHaveTextContent("F&I and BDC");
   expect(screen.getByText("Enter your name and either a phone number or email.")).toBeInTheDocument();

@@ -416,6 +416,9 @@ function ReadMore({ href, about }) {
     <a className="more" href={href}>
       Read more
       <span className="visually-hidden"> {about}</span>
+      <span className="button-arrow" aria-hidden="true">
+        →
+      </span>
     </a>
   );
 }
@@ -600,6 +603,12 @@ export default function App() {
               </p>
               <div className="actions">
                 <BookCall className="button" />
+                <a className="button-secondary" href="#how">
+                  How it works
+                  <span className="button-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
               </div>
             </div>
 
@@ -774,21 +783,30 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <p className="footer-line">
-            Lidonick · Dealer and prompt expertise. One-time setup, no subscriptions.
-          </p>
-          <nav aria-label="Footer">
+          <div className="footer-brand">
+            <p className="footer-line">
+              Lidonick · Dealer and prompt expertise. One-time setup, no subscriptions.
+            </p>
+          </div>
+          <nav className="footer-col" aria-label="Footer">
             {FOOTER_NAV.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}
               </a>
             ))}
+            <a href="/guides">All guides</a>
             <BookCall />
           </nav>
-          <nav aria-label="Guides">
-            <p className="footer-label">Guides</p>
-            <GuideLinks />
-          </nav>
+          {GUIDE_GROUPS.map((group) => (
+            <nav key={group.label} className="footer-col" aria-label={group.label}>
+              <p className="guides-label">{group.label}</p>
+              {group.guides.map((guide) => (
+                <a key={guide.href} href={guide.href}>
+                  {guide.label}
+                </a>
+              ))}
+            </nav>
+          ))}
         </div>
       </footer>
     </div>
