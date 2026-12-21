@@ -445,14 +445,16 @@ test("guide pages scroll in place, list every guide, and keep booking markup", (
 
   expect(book).toContain("https://formspree.io/f/mpqbobry");
   expect(book).toContain("_gotcha");
-  expect(book).toContain("details.guides-menu");
+  expect(book).toContain("details.nav-menu");
   expect(book).toContain("Escape");
   expect(book).toContain("pointerdown");
   expect(book).toContain("body.notes");
   expect(css).toContain("scroll-margin-top: calc(var(--header) + 1rem)");
+  expect(css).toContain(".nav-menu[open] summary::after");
   expect(css).toContain(".guides-menu[open] summary::after");
   expect(css).toContain("min-height: 2.75rem");
   expect(css).toContain("font-size: 1rem");
+  expect(read("src/App.css")).toContain(".nav-menu[open] summary::after");
   expect(read("src/App.css")).toContain(".guides-menu[open] summary::after");
 
   expect(sales).toContain('<a class="button" href="#book">Book a call</a>');

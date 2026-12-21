@@ -83,25 +83,78 @@
 })();
 
 (function () {
-  var menus = document.querySelectorAll("details.guides-menu");
-  if (!menus.length) {
+  var nav = document.querySelector("nav.nav");
+  var menus = document.querySelectorAll("details.nav-menu");
+  if (!nav || !menus.length) {
     return;
   }
+
+  function keepPanelInView(menu) {
+    var panel = menu.querySelector(".nav-panel");
+    if (!panel) {
+      return;
+    }
+    panel.style.marginLeft = "";
+    var compact =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 1040px)").matches;
+    if (!menu.open || compact) {
+      return;
+    }
+    var pad = 16;
+    var rect = panel.getBoundingClientRect();
+    var shift = 0;
+    if (rect.right > window.innerWidth - pad) {
+      shift -= rect.right - (window.innerWidth - pad);
+    }
+    if (rect.left + shift < pad) {
+      shift += pad - (rect.left + shift);
+    }
+    if (shift) {
+      panel.style.marginLeft = shift + "px";
+    }
+  }
+
+  function closeMenus(except) {
+    menus.forEach(function (menu) {
+      if (menu !== except) {
+        menu.open = false;
+      }
+    });
+  }
+
+  menus.forEach(function (menu) {
+    var summary = menu.querySelector("summary");
+    if (!summary) {
+      return;
+    }
+    summary.addEventListener("click", function (event) {
+      event.preventDefault();
+      var willOpen = !menu.open;
+      if (willOpen) {
+        closeMenus(menu);
+      }
+      menu.open = willOpen;
+      keepPanelInView(menu);
+    });
+  });
 
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") {
       return;
     }
-    menus.forEach(function (menu) {
-      menu.open = false;
-    });
+    closeMenus();
   });
 
   document.addEventListener("pointerdown", function (event) {
+    if (!nav.contains(event.target)) {
+      closeMenus();
+    }
+  });
+
+  window.addEventListener("resize", function () {
     menus.forEach(function (menu) {
-      if (!menu.contains(event.target)) {
-        menu.open = false;
-      }
+      keepPanelInView(menu);
     });
   });
 })();
