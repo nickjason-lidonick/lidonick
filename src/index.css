@@ -1,19 +1,27 @@
 :root {
-  --ink: #0f2a5c;
-  --muted: #3a5278;
-  --paper: #f4f7fb;
-  --band: #e7eef8;
+  --ink: #10203a;
+  --muted: #4b5d78;
+  --paper: #fafafd;
+  --paper-bright: #ffffff;
+  --band: #f3f5f8;
   --card: #ffffff;
-  --line: #d3deec;
-  --navy: #0f2a5c;
-  --navy-deep: #0a2048;
-  --accent: #1f5fd6;
-  --accent-bright: #4f8cff;
+  --line: rgba(182, 166, 142, 0.35);
+  --line-strong: rgba(201, 187, 166, 0.55);
+  --navy: #08162e;
+  --navy-mid: #0c1f3f;
+  --navy-deep: #071328;
+  --champagne: #c9bba6;
+  --champagne-deep: #b6a68e;
+  --kicker: #705c46;
+  --accent: #0c1f3f;
+  --accent-bright: #c9bba6;
   --on-navy: #ffffff;
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: "Plus Jakarta Sans", "Segoe UI", Helvetica, Arial, sans-serif;
   --wrap: 1080px;
-  --header: 4.5rem;
+  --header: 5.15rem;
+  --glass: rgba(255, 255, 255, 0.76);
+  --shadow-showroom: 0 18px 40px -18px rgba(8, 22, 46, 0.28), 0 2px 8px rgba(8, 22, 46, 0.06);
 }
 
 *,
@@ -32,7 +40,11 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--paper);
+  background:
+    radial-gradient(ellipse 70% 42% at 12% -8%, rgba(255, 255, 255, 0.95), transparent 58%),
+    radial-gradient(ellipse 55% 38% at 92% 4%, rgba(201, 187, 166, 0.16), transparent 52%),
+    radial-gradient(ellipse 48% 32% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    var(--paper);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,5 +61,6 @@ body {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
