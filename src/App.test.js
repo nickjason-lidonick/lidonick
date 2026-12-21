@@ -244,6 +244,19 @@ test("opens and closes the section menu", () => {
   expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
+test("header book a call control stays on the page and closes the mobile menu", () => {
+  render(<App />);
+  const headerCta = document.querySelector("header a.header-cta");
+  expect(headerCta).toHaveAttribute("href", "#book");
+  expect(headerCta).toHaveTextContent("Book a call");
+
+  const menu = screen.getByRole("button", { name: /menu/i });
+  fireEvent.click(menu);
+  expect(menu).toHaveAttribute("aria-expanded", "true");
+  fireEvent.click(headerCta);
+  expect(menu).toHaveAttribute("aria-expanded", "false");
+});
+
 test("lists every new guide in the menu and footer", () => {
   render(<App />);
   [

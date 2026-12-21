@@ -103,6 +103,20 @@ test("homepage header uses five matching dropdowns and a book button", () => {
     "href",
     "#book"
   );
+
+  const headerCta = document.querySelector("a.header-cta");
+  expect(headerCta).toHaveAttribute("href", "#book");
+  expect(headerCta).toHaveTextContent("Book a call");
+});
+
+test("homepage mobile header book button closes the open menu", () => {
+  render(<App />);
+  const menu = screen.getByRole("button", { name: /menu/i });
+  fireEvent.click(menu);
+  expect(menu).toHaveAttribute("aria-expanded", "true");
+
+  fireEvent.click(document.querySelector("a.header-cta"));
+  expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
 test("opening one homepage dropdown closes the others", () => {
@@ -133,6 +147,22 @@ test("escape and outside click close every open homepage dropdown", () => {
   menus[3].open = true;
   fireEvent.pointerDown(menus[3].querySelector("summary"));
   expect(menus[3].open).toBe(true);
+});
+
+test("static page header book button closes the open mobile menu", () => {
+  document.body.innerHTML = `
+    <a class="button header-cta" href="#book">Book a call</a>
+    <input class="nav-toggle" id="nav-toggle" type="checkbox" checked />
+  `;
+  const script = read("public/book-form.js");
+  // Evaluate the shared static-page header behavior without submitting any form.
+  // eslint-disable-next-line no-new-func
+  new Function(script)();
+
+  const toggle = document.getElementById("nav-toggle");
+  expect(toggle.checked).toBe(true);
+  fireEvent.click(document.querySelector("a.header-cta"));
+  expect(toggle.checked).toBe(false);
 });
 
 test("static page script keeps one dropdown open and closes on escape or outside click", () => {
@@ -173,6 +203,10 @@ test("static pages share one nav structure with page-aware current states", () =
   expect(css).toContain(".nav-menu.nav-current > summary");
   expect(css).toContain(".nav-menu.guides-menu");
   expect(css).toContain(".guides-mobile");
+  expect(css).toContain(".header-cta");
+  expect(css).toContain("white-space: nowrap");
+  expect(appCss).toContain(".header-cta");
+  expect(appCss).toContain("white-space: nowrap");
   expect(appCss).toContain(".nav-menu summary::after");
   expect(appCss).toContain("min-height: 2.75rem");
   expect(appCss).toContain("font-size: 1rem");
@@ -202,6 +236,7 @@ test("static pages share one nav structure with page-aware current states", () =
     const currentLinks = [...nav.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)];
     expect(html).toContain('src="/book-form.js"');
     expect(html).toContain('id="book"');
+    expect(html).toContain('<a class="button header-cta" href="#book">Book a call</a>');
     expect(nav).toContain('href="#book">Book a call</a>');
     expect(html).not.toMatch(/\bNick\b|Nicholas|Nick Jason/);
 
