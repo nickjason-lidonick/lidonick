@@ -55,9 +55,9 @@ const NAV_PAGES = [
   {
     file: "public/the-problem-with-dealership-software/index.html",
     path: "/the-problem-with-dealership-software",
-    title: "Dealers Are Paying for Software They Could Build Themselves | Lidonick",
+    title: "Dealership Software You Could Build Yourself | Lidonick",
     description:
-      "Dealerships keep adding subscriptions and long contracts for tools that only do part of the job. Today's AI can do more of that work when it's set up the right way.",
+      "Dealerships keep adding subscriptions and long contracts for tools that do part of the job. Today's AI can do more of that work when set up right.",
     h1: "Dealers Are Paying for Software They Could Build Themselves",
     questions: [
       "Why are dealership software costs so high?",
@@ -70,7 +70,7 @@ const NAV_PAGES = [
   {
     file: "public/ai-consulting-for-car-dealerships/index.html",
     path: "/ai-consulting-for-car-dealerships",
-    title: "AI Consulting for Car Dealerships, No Subscription | Lidonick",
+    title: "AI Consulting for Car Dealerships | No Subscription",
     description:
       "Lidonick is AI consulting for car dealerships: a one-time fee to help your staff set up their own AI agents and workflows. No SaaS, no long-term contract.",
     h1: "Dealer experience. Prompt expertise. One-time setup.",
@@ -315,7 +315,7 @@ test.each(NAV_PAGES)("$path is crawlable HTML with schema", (page) => {
 test("the four new guide pages are listed and keep the booking form markup", () => {
   const pages = [
     ["public/ai-for-bdc-follow-up/index.html", "/ai-for-bdc-follow-up", "AI for BDC Follow-Up at Car Dealerships | Lidonick", "AI for Dealership BDC Follow-Up"],
-    ["public/cut-dealership-software-costs/index.html", "/cut-dealership-software-costs", "How Car Dealerships Can Cut Software Costs with AI | Lidonick", "How to Cut Dealership Software Costs"],
+    ["public/cut-dealership-software-costs/index.html", "/cut-dealership-software-costs", "Cut Dealership Software Costs with AI | Lidonick", "How to Cut Dealership Software Costs"],
     ["public/ai-for-service-advisors/index.html", "/ai-for-service-advisors", "AI for Dealership Service Advisors | Lidonick", "AI for Service Advisors"],
     ["public/ai-for-f-and-i-managers/index.html", "/ai-for-f-and-i-managers", "AI for Dealership F&I Managers | Lidonick", "AI for F&I Managers"],
   ];
@@ -335,7 +335,7 @@ test("the four new guide pages are listed and keep the booking form markup", () 
     expect(html).toContain('name="email"');
     expect(html).toContain('name="notes"');
     expect(html).not.toMatch(/Nick Jason/);
-    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-11-17</lastmod>`);
+    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-12-20</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
   });
 });
@@ -343,7 +343,7 @@ test("the four new guide pages are listed and keep the booking form markup", () 
 test("the four new guide pages are listed and keep the booking form markup", () => {
   const pages = [
     ["public/ai-for-bdc-follow-up/index.html", "/ai-for-bdc-follow-up", "AI for BDC Follow-Up at Car Dealerships | Lidonick", "AI for Dealership BDC Follow-Up"],
-    ["public/cut-dealership-software-costs/index.html", "/cut-dealership-software-costs", "How Car Dealerships Can Cut Software Costs with AI | Lidonick", "How to Cut Dealership Software Costs"],
+    ["public/cut-dealership-software-costs/index.html", "/cut-dealership-software-costs", "Cut Dealership Software Costs with AI | Lidonick", "How to Cut Dealership Software Costs"],
     ["public/ai-for-service-advisors/index.html", "/ai-for-service-advisors", "AI for Dealership Service Advisors | Lidonick", "AI for Service Advisors"],
     ["public/ai-for-f-and-i-managers/index.html", "/ai-for-f-and-i-managers", "AI for Dealership F&I Managers | Lidonick", "AI for F&I Managers"],
   ];
@@ -363,15 +363,15 @@ test("the four new guide pages are listed and keep the booking form markup", () 
     expect(html).toContain('name="email"');
     expect(html).toContain('name="notes"');
     expect(html).not.toMatch(/Nick Jason/);
-    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-11-17</lastmod>`);
+    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-12-20</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
   });
 });
 
 const NEW_GUIDES = [
-  ["public/ai-for-car-salespeople/index.html", "/ai-for-car-salespeople", "AI for Car Salespeople | Lidonick", "AI for Car Salespeople", "Sales is a relationship job, but a lot of the day goes to keeping track:"],
+  ["public/ai-for-car-salespeople/index.html", "/ai-for-car-salespeople", "AI for Car Salespeople: Your Daily Follow-Up | Lidonick", "AI for Car Salespeople", "Sales is a relationship job, but a lot of the day goes to keeping track:"],
   ["public/ai-for-sales-managers/index.html", "/ai-for-sales-managers", "AI for Dealership Sales Managers | Lidonick", "AI for Dealership Sales Managers", "A sales manager's day runs on numbers:"],
-  ["public/ai-for-dealership-receptionists/index.html", "/ai-for-dealership-receptionists", "AI for Dealership Receptionists | Lidonick", "AI for Dealership Receptionists", "The receptionist is often the first person a customer talks to,"],
+  ["public/ai-for-dealership-receptionists/index.html", "/ai-for-dealership-receptionists", "AI for Dealership Receptionists: Front Desk Help | Lidonick", "AI for Dealership Receptionists", "The receptionist is often the first person a customer talks to,"],
   ["public/ai-for-dealership-controllers/index.html", "/ai-for-dealership-controllers", "AI for Dealership Controllers and Office Managers | Lidonick", "AI for Dealership Controllers", "The controller's office runs on detail."],
   ["public/ai-for-general-managers/index.html", "/ai-for-general-managers", "AI for Dealership General Managers | Lidonick", "AI for Dealership General Managers", "A GM needs to know how the store is doing before the first meeting,"],
   ["public/ai-for-service-directors/index.html", "/ai-for-service-directors", "AI for Dealership Service Directors | Lidonick", "AI for Dealership Service Directors", "A service director watches a lot at once:"],
@@ -411,7 +411,17 @@ test("the twelve new guide pages keep the approved copy, nav, and booking form",
     expect(html).not.toMatch(/\bNick\b|Nicholas|Nick Jason/);
     expect(text).toContain(opening);
     expect(text).toContain("Book a call and tell us your role");
-    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-12-17</lastmod>`);
+    const lastmod = [
+      "/ai-for-car-salespeople",
+      "/ai-for-sales-managers",
+      "/ai-for-dealership-receptionists",
+      "/ai-for-dealership-controllers",
+      "/ai-receptionist-for-car-dealerships",
+      "/ai-for-car-sales",
+    ].includes(pathName)
+      ? "2026-12-20"
+      : "2026-12-17";
+    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>${lastmod}</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
     expect(llms).toContain(title);
     expect(app).toContain(`href: "${pathName}"`);
@@ -469,7 +479,14 @@ test("guide pages scroll in place, list every guide, and keep booking markup", (
   expect(grok).toContain("<summary>What is Grok Bot?</summary>");
   expect(grok).toContain('class="next"');
   expect(read("public/ai-for-bdc-follow-up/index.html")).toContain("See what your BDC could set up.");
-  expect(read("public/ai-for-f-and-i-managers/index.html")).not.toContain('class="on-this-page"');
+  expect(read("public/ai-for-f-and-i-managers/index.html")).toContain('class="on-this-page"');
+  expect(read("public/ai-for-service-advisors/index.html")).toContain('class="on-this-page"');
+  expect(read("public/ai-for-bdc-follow-up/index.html")).toContain('class="on-this-page"');
+  expect(read("public/cut-dealership-software-costs/index.html")).toContain('class="on-this-page"');
+  expect(read("public/ai-for-service-advisors/index.html")).toContain("<summary>What is AI for service advisors?</summary>");
+  expect(read("public/ai-for-bdc-follow-up/index.html")).toContain("<summary>What is AI BDC for car dealerships?</summary>");
+  expect(read("public/ai-for-f-and-i-managers/index.html")).toContain("<summary>What is F&amp;I AI?</summary>");
+  expect(read("public/cut-dealership-software-costs/index.html")).toContain("<summary>How can a dealership cut software costs?</summary>");
 
   expect(guides).toContain('rel="canonical" href="https://www.lidonick.com/guides"');
   expect(guides).toContain("<h1>Guides for car dealership staff</h1>");
