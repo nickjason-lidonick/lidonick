@@ -411,17 +411,7 @@ test("the twelve new guide pages keep the approved copy, nav, and booking form",
     expect(html).not.toMatch(/\bNick\b|Nicholas|Nick Jason/);
     expect(text).toContain(opening);
     expect(text).toContain("Book a call and tell us your role");
-    const lastmod = [
-      "/ai-for-car-salespeople",
-      "/ai-for-sales-managers",
-      "/ai-for-dealership-receptionists",
-      "/ai-for-dealership-controllers",
-      "/ai-receptionist-for-car-dealerships",
-      "/ai-for-car-sales",
-    ].includes(pathName)
-      ? "2026-12-20"
-      : "2026-12-17";
-    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>${lastmod}</lastmod>`);
+    expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>2026-12-20</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
     expect(llms).toContain(title);
     expect(app).toContain(`href: "${pathName}"`);
