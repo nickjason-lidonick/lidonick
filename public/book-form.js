@@ -158,3 +158,15 @@
     });
   });
 })();
+
+(function () {
+  var toggle = document.getElementById("nav-toggle");
+  var headerCta = document.querySelector(".header-cta");
+  if (!toggle || !headerCta) {
+    return;
+  }
+
+  headerCta.addEventListener("click", function () {
+    toggle.checked = false;
+  });
+})();

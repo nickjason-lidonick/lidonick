@@ -534,6 +534,7 @@ export default function App() {
             <img src={`${process.env.PUBLIC_URL}/favicon.svg`} alt="" width="28" height="28" />
             Lidonick
           </a>
+          <BookCall className="button header-cta" onClick={closeMenu} />
           <button
             type="button"
             className="menu-btn"
