@@ -19,9 +19,9 @@ const PAGES = [
   {
     file: "public/grok-bot-for-car-dealerships/index.html",
     path: "/grok-bot-for-car-dealerships",
-    title: "Grok Bot for Car Dealerships | Lidonick",
+    title: "Grok Bot for Car Dealerships: Uses for Every Role | Lidonick",
     description:
-      "A role-by-role look at Grok Bot in a car dealership, from the GM to sales, service, F&I, and the BDC. Then book a call to set it up in your store.",
+      "See how Grok Bot can help each dealership role with morning briefs, follow-ups, and review alerts. Set up your own agents for a one-time fee.",
     h1: "How every role in the store can use Grok Bot",
     questions: [
       "What is Grok Bot?",
@@ -378,7 +378,7 @@ const NEW_GUIDES = [
   ["public/ai-for-car-dealerships/index.html", "/ai-for-car-dealerships", "AI for Car Dealerships: A Practical Guide | Lidonick", "AI for Car Dealerships: A Practical Guide", "More dealers are asking how car dealerships are using AI,"],
   ["public/best-ai-for-car-dealerships/index.html", "/best-ai-for-car-dealerships", "Best AI for Car Dealerships: How to Choose | Lidonick", "How to Choose the Best AI for Your Car Dealership", "Search for the best AI for car dealerships and you'll find a long list of products,"],
   ["public/dealership-ai-chatbot/index.html", "/dealership-ai-chatbot", "Dealership AI Chatbot Guide | Lidonick", "Dealership AI Chatbots and the AI Behind the Scenes", "A dealership AI chatbot is usually the chat window on a dealer's website."],
-  ["public/ai-receptionist-for-car-dealerships/index.html", "/ai-receptionist-for-car-dealerships", "AI Receptionist and Voice AI for Car Dealerships | Lidonick", "AI Receptionist and Voice AI for Car Dealerships", "An AI receptionist, sometimes called voice AI or an AI voice agent, is a tool that answers a dealership's phone calls."],
+  ["public/ai-receptionist-for-car-dealerships/index.html", "/ai-receptionist-for-car-dealerships", "AI Receptionist for Car Dealerships: What to Ask | Lidonick", "AI Receptionist and Voice AI for Car Dealerships", "An AI receptionist, sometimes called voice AI or an AI voice agent, is a tool that answers a dealership's phone calls."],
   ["public/ai-agent-for-car-dealerships/index.html", "/ai-agent-for-car-dealerships", "AI Agent for Car Dealerships: What It Does | Lidonick", "What an AI Agent Can Do for a Car Dealership", "An AI agent is different from a chatbot."],
   ["public/ai-for-car-sales/index.html", "/ai-for-car-sales", "AI for Car Sales: Follow-Ups, Prep, and the Desk | Lidonick", "AI for Car Sales", "Car sales depends on follow-up, and follow-up depends on keeping track."],
 ];
@@ -411,7 +411,15 @@ test("the twelve new guide pages keep the approved copy, nav, and booking form",
     expect(html).not.toMatch(/\bNick\b|Nicholas|Nick Jason/);
     expect(text).toContain(opening);
     expect(text).toContain("Book a call and tell us your role");
-    const lastmod = pathName === "/best-ai-for-car-dealerships" || pathName === "/ai-for-car-sales" ? "2026-12-22" : "2026-12-20";
+    const lastmod = [
+      "/best-ai-for-car-dealerships",
+      "/ai-for-car-sales",
+      "/ai-for-car-dealerships",
+      "/ai-for-general-managers",
+      "/ai-receptionist-for-car-dealerships",
+    ].includes(pathName)
+      ? "2026-12-29"
+      : "2026-12-20";
     expect(sitemap).toContain(`<loc>https://www.lidonick.com${pathName}</loc>\n    <lastmod>${lastmod}</lastmod>`);
     expect(llms).toContain(`https://www.lidonick.com${pathName}`);
     expect(llms).toContain(title);
